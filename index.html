@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f1e8">
+  <title>REVERIE — Kişisel dijital evrenin</title>
+  <link rel="icon" type="image/png" href="assets/reverie-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F7F1E8; --beige: #E8DCCB; --sand: #D6C2A8; --coffee: #B99A7C;
+      --brown: #8A674D; --dark: #503B2D; --terra: #B86F4B; --white: #FFFCF7;
+      --muted: #9B8878; --line: rgba(80,59,45,.12); --shadow: 0 12px 35px rgba(80,59,45,.07);
+      --serif: "Playfair Display", Georgia, serif; --sans: "DM Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--dark); background: var(--cream); font-family: var(--sans); font-size: 14px; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; }
+    .app { display: flex; min-height: 100vh; }
+    .sidebar { width: 248px; flex: 0 0 248px; display: flex; flex-direction: column; padding: 28px 18px 22px; background: #f2eade; border-right: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 2px 12px 34px; }
+    .brand-mark { width: 44px; height: 50px; flex: 0 0 44px; object-fit: contain; }
+    .mobile-brand-logo { display: none; }
+    body[data-theme="dark"] .brand-mark, body[data-theme="dark"] .mobile-brand-logo { filter: invert(1); }
+    .brand-name { font: 20px var(--serif); letter-spacing: .19em; }
+    .brand-caption { margin-top: 3px; color: var(--muted); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
+    .nav-label { padding: 0 13px 10px; color: #a18b77; font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .nav { display: grid; gap: 5px; }
+    .nav-item { width: 100%; border: 0; background: transparent; padding: 12px 13px; display: flex; align-items: center; gap: 12px; text-align: left; border-radius: 10px; color: #806b58; transition: .2s ease; }
+    .nav-item:hover { background: rgba(255,252,247,.7); color: var(--dark); }
+    .nav-item.active { background: var(--white); color: var(--dark); box-shadow: 0 5px 15px rgba(80,59,45,.06); }
+    .nav-icon { width: 19px; text-align: center; font-size: 16px; }
+    .nav-item span:last-child { font-size: 12px; font-weight: 600; }
+    .sidebar-bottom { margin-top: auto; }
+    .privacy-note { margin: 18px 5px; padding: 14px; border: 1px solid rgba(138,103,77,.18); border-radius: 12px; background: rgba(255,252,247,.52); }
+    .privacy-note strong { display: flex; align-items: center; gap: 7px; font-size: 11px; }
+    .privacy-note p { margin: 7px 0 0; font-size: 10px; color: var(--muted); line-height: 1.55; }
+    .profile-mini { display: flex; align-items: center; gap: 10px; width: 100%; padding: 13px 10px 0; border: 0; border-top: 1px solid var(--line); background: transparent; color: inherit; text-align: left; cursor: pointer; }
+    .avatar { width: 34px; height: 34px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: #dbc5ae; font: 16px var(--serif); color: var(--dark); }
+    .profile-mini strong { display: block; font-size: 11px; }
+    .profile-mini small { color: var(--muted); font-size: 10px; }
+    .main { flex: 1; min-width: 0; }
+    .topbar { height: 74px; padding: 0 42px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .crumb { color: var(--muted); font-size: 11px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-button { border: 1px solid var(--line); width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--white); transition: .2s; }
+    .icon-button:hover { border-color: var(--coffee); transform: translateY(-1px); }
+    .page { display: none; max-width: 1440px; margin: auto; padding: 38px 42px 60px; animation: appear .35s ease; }
+    .page.active { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .eyebrow { color: var(--terra); font-size: 9px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 8px 0; font: 400 clamp(31px, 4vw, 46px)/1.16 var(--serif); letter-spacing: -.025em; }
+    h2 { font: 400 26px/1.2 var(--serif); }
+    h3 { margin-bottom: 6px; font: 400 19px/1.2 var(--serif); }
+    .subheading { color: var(--muted); font-size: 12px; }
+    .welcome { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 0 0 30px; }
+    .welcome p { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .birthday-note { width: fit-content; padding: 7px 11px; border: 1px solid rgba(184,111,75,.25); border-radius: 20px; background: rgba(184,111,75,.08); color: var(--terra) !important; }
+    .date-pill { padding: 10px 14px; background: rgba(255,252,247,.65); border: 1px solid var(--line); border-radius: 30px; font-size: 10px; white-space: nowrap; }
+    .welcome-actions { display: flex; gap: 8px; }
+    .btn { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; background: var(--white); font-size: 11px; font-weight: 600; transition: .2s; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 5px 12px rgba(80,59,45,.08); }
+    .btn.primary { color: var(--white); border-color: var(--dark); background: var(--dark); }
+    .btn.soft { background: #ede2d3; border-color: transparent; }
+    .section-heading { display: flex; justify-content: space-between; align-items: center; margin: 25px 0 14px; }
+    .section-heading h2 { margin: 0; font-size: 22px; }
+    .text-button { padding: 6px 0; border: 0; background: transparent; color: var(--terra); font-size: 10px; font-weight: 700; }
+    .moodboard { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 118px; gap: 14px; }
+    .card { position: relative; overflow: hidden; border: 1px solid rgba(80,59,45,.08); border-radius: 13px; background: var(--white); box-shadow: var(--shadow); }
+    .board-card { padding: 18px; transition: transform .18s, box-shadow .2s; }
+    .board-card[draggable="true"] { cursor: grab; }
+    .board-card.dragging { opacity: .48; transform: scale(.98); }
+    .board-card.drag-over { outline: 2px dashed var(--terra); outline-offset: 2px; }
+    .board-card:hover { box-shadow: 0 15px 32px rgba(80,59,45,.11); }
+    .delete-card { position: absolute; z-index: 2; top: 9px; right: 9px; width: 25px; height: 25px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,252,247,.92); color: var(--brown); opacity: 0; transition: .18s; }
+    .board-card:hover .delete-card, .delete-card:focus-visible { opacity: 1; }
+    .empty-board { grid-column: 1 / -1; grid-row: span 3; min-height: 270px; display: grid; place-items: center; padding: 28px; text-align: center; border: 1px dashed #cdb9a2; border-radius: 14px; background: rgba(255,252,247,.42); }
+    .empty-board-inner { max-width: 340px; }
+    .empty-board-mark { width: 48px; height: 48px; margin: 0 auto 13px; display: grid; place-items: center; border-radius: 50%; background: #e9ddcf; color: var(--terra); font: 26px var(--serif); }
+    .empty-board h3 { margin-bottom: 7px; }
+    .empty-board p { margin-bottom: 14px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .personal-lists { margin-top: 20px; }
+    .list-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .personal-list { padding: 16px; border: 1px solid var(--line); border-radius: 11px; background: #fffaf3; }
+    .personal-list-head { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+    .personal-list-head h3 { margin: 1px 0 10px; font-size: 17px; overflow-wrap: anywhere; }
+    .list-delete, .item-delete { border: 0; background: transparent; color: var(--muted); font-size: 15px; }
+    .list-entry-form { display: flex; gap: 6px; margin-top: 10px; }
+    .list-entry-form input { min-width: 0; flex: 1; border: 1px solid var(--line); border-radius: 7px; padding: 8px; background: white; font-size: 10px; }
+    .list-entry-form button { border: 0; border-radius: 7px; width: 31px; background: var(--dark); color: white; }
+    .list-items { list-style: none; padding: 0; margin: 0; }
+    .list-items li { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 10px; overflow-wrap: anywhere; }
+    .list-items li:last-child { border-bottom: 0; }
+    .list-item-check { flex: 0 0 auto; accent-color: var(--terra); }
+    .list-item-text { flex: 1; min-width: 0; }
+    .list-items li.done .list-item-text { color: var(--muted); text-decoration: line-through; }
+    .list-empty { margin: 3px 0 0; color: var(--muted); font-size: 9px; }
+    .span-3 { grid-column: span 3; } .span-4 { grid-column: span 4; } .span-5 { grid-column: span 5; } .span-6 { grid-column: span 6; }
+    .row-2 { grid-row: span 2; } .row-3 { grid-row: span 3; }
+    .card-kicker { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .quote-card { background: #e6d7c4; display: flex; flex-direction: column; justify-content: center; }
+    .quote-mark { color: var(--terra); font: 38px var(--serif); line-height: .8; }
+    .quote-card blockquote { margin: 8px 0; max-width: 300px; font: italic 19px/1.45 var(--serif); }
+    .quote-card small { font-size: 10px; color: #806b58; }
+    .photo-card { padding: 0; background: #cbb59b; }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-label { position: absolute; left: 10px; bottom: 9px; padding: 6px 9px; border-radius: 20px; color: white; font-size: 9px; background: rgba(42,32,25,.48); backdrop-filter: blur(6px); }
+    .song-card { background: #f1e6d9; display: flex; flex-direction: column; justify-content: space-between; }
+    .song-cover { height: 78px; width: 78px; align-self: center; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, #eadbca 0 18%, #8d6850 19% 23%, #b58b69 24% 100%); box-shadow: 0 7px 16px #806b5840; color: #f7f1e8; font-size: 22px; }
+    .song-meta { display: flex; align-items: center; justify-content: space-between; }
+    .song-meta strong { display: block; font: 16px var(--serif); }
+    .song-meta small { color: var(--muted); font-size: 9px; }
+    .play-button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--dark); color: white; font-size: 11px; }
+    .book-card { background: #d3b99e; color: #fffaf3; display: flex; flex-direction: column; justify-content: space-between; }
+    .book-cover { flex: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 10px 5px; border: 1px solid #fff8; margin: 2px auto 10px; width: 78%; background: linear-gradient(140deg, #90715b, #69503f); box-shadow: 4px 4px 0 #84654e; }
+    .book-cover b { font: 17px var(--serif); }
+    .book-cover small { margin-top: 8px; font-size: 8px; letter-spacing: .15em; }
+    .note-card { background: #f6e8ac; transform: rotate(-1deg); }
+    .note-card p { margin: 10px 0 0; font: 16px/1.45 var(--serif); }
+    .goal-card { background: #f5f0e8; }
+    .goal-line { margin-top: 13px; display: flex; justify-content: space-between; font-size: 11px; }
+    .progress { height: 5px; margin-top: 9px; border-radius: 9px; overflow: hidden; background: #e9ded1; }
+    .progress span { display: block; height: 100%; border-radius: inherit; background: var(--terra); }
+    .reminder-card { background: #fffaf3; }
+    .reminder { display: flex; gap: 8px; align-items: start; margin-top: 12px; font-size: 10px; }
+    .reminder input { accent-color: var(--terra); margin: 1px 0 0; }
+    .reminder.done span { text-decoration: line-through; color: #aa9a89; }
+    .board-photo-tall img { object-position: center 42%; }
+    .bottom-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 14px; }
+    .mini-panel { padding: 18px; background: rgba(255,252,247,.7); border: 1px solid var(--line); border-radius: 13px; }
+    .mini-panel h3 { margin: 0; font-size: 17px; }
+    .daily-advice { margin: 14px 0 0; color: var(--dark); font: italic 17px/1.5 var(--serif); }
+    .daily-advice-date { margin-top: 10px; color: var(--muted); font-size: 9px; }
+    .timeline { display: flex; gap: 12px; margin-top: 14px; overflow-x: auto; }
+    .timeline-item { flex: 1; min-width: 105px; padding: 11px; background: var(--white); border-radius: 9px; border: 1px solid var(--line); }
+    .timeline-item time { color: var(--terra); font-size: 9px; font-weight: 700; }
+    .timeline-item p { margin: 6px 0 0; font-size: 10px; }
+    .plan-empty { margin-top: 15px; padding: 20px; border: 1px dashed var(--line); border-radius: 9px; color: var(--muted); font-size: 11px; text-align: center; }
+    .today-plan-list { display: grid; gap: 7px; margin-top: 13px; }
+    .today-plan-item { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); font-size: 10px; }
+    .today-plan-item input { accent-color: var(--terra); }
+    .today-plan-item time { color: var(--terra); font-size: 9px; font-weight: 700; }
+    .today-plan-item .plan-task { flex: 1; }
+    .today-plan-item.done .plan-task { color: var(--muted); text-decoration: line-through; }
+    .today-plan-item button, .study-event button { border: 0; background: transparent; color: var(--muted); }
+    .module-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; }
+    .module-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 15px; }
+    .module-card { padding: 20px; min-height: 190px; }
+    .module-card .card-kicker { display: flex; justify-content: space-between; }
+    .assistant { grid-column: span 7; grid-row: auto; background: #fffaf3; }
+    .dictionary { grid-column: span 5; }
+    .language { grid-column: span 5; background: #e9dece; }
+    .planner { grid-column: span 7; }
+    .timer-card { grid-column: span 5; background: #efe2d3; }
+    .pet-card { grid-column: span 3; text-align: center; background: #e4d7c7; }
+    .flashcard { grid-column: span 4; background: #f5e9cc; }
+    .schedule { grid-column: span 4; }
+    .chat-window { display: flex; flex-direction: column; height: 255px; }
+    .chat-messages { flex: 1; overflow: auto; padding: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+    .chat-bubble { align-self: flex-start; max-width: 82%; padding: 10px 12px; background: #f1e7d9; border-radius: 4px 12px 12px 12px; font-size: 11px; line-height: 1.5; }
+    .chat-bubble.user { align-self: flex-end; background: var(--dark); color: white; border-radius: 12px 4px 12px 12px; }
+    .chat-form { display: flex; gap: 8px; }
+    .chat-form input, .field { min-width: 0; width: 100%; border: 1px solid var(--line); background: #fffdf9; border-radius: 8px; padding: 10px 12px; font-size: 11px; }
+    .chat-form button { border: 0; border-radius: 8px; width: 40px; background: var(--dark); color: white; }
+    .dictionary-cover { display: grid; min-height: 105px; margin: 13px 0; padding: 15px; place-content: center; border: 1px solid #8a674d; border-left: 7px solid #8a674d; border-radius: 5px 10px 10px 5px; background: linear-gradient(90deg, #d6c2a8, #efe2d3); box-shadow: 4px 5px 0 #806b5833; text-align: center; }
+    .dictionary-cover strong { font: 20px var(--serif); }
+    .dictionary-cover small { margin-top: 6px; color: #806b58; font-size: 9px; }
+    .dictionary-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .dictionary-book-modal { width: min(820px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; }
+    .dictionary-book { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; border: 1px solid #d5c1a8; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 24px #503b2d16; }
+    .dictionary-page { min-width: 0; min-height: 270px; padding: 20px; background: #fffaf2; }
+    .dictionary-page + .dictionary-page { border-left: 2px solid #dfcfbb; background: #f8f0e4; }
+    .dictionary-page h3 { margin-bottom: 12px; }
+    .dictionary-entry { position: relative; padding: 11px 26px 11px 0; border-bottom: 1px solid #ded1c1; }
+    .dictionary-entry strong { display: block; font: 17px var(--serif); }
+    .dictionary-entry .language-pair { display: block; margin-bottom: 4px; color: var(--muted); font-size: 8px; }
+    .dictionary-entry .translation { display: block; margin-top: 4px; color: var(--terra); font-size: 11px; }
+    .dictionary-entry .example { margin: 7px 0 0; color: #806b58; font: italic 11px/1.5 var(--serif); }
+    .dictionary-entry-remove { position: absolute; top: 8px; right: 0; border: 0; background: transparent; color: var(--muted); }
+    .dictionary-empty { color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .dictionary-form { display: grid; gap: 9px; }
+    .dictionary-form .form-label { margin: 2px 0 -4px; }
+    .topic-card { grid-column: span 12; background: #f4eee4; }
+    .topic-layout { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 26px; margin-top: 14px; }
+    .topic-wheel-wrap { position: relative; width: 168px; height: 168px; }
+    .topic-pointer { position: absolute; z-index: 1; left: 50%; top: -8px; transform: translateX(-50%); color: var(--terra); font-size: 20px; }
+    .topic-wheel { width: 100%; height: 100%; display: grid; place-items: center; border: 6px solid #fffaf3; border-radius: 50%; background: conic-gradient(#d6c2a8 0 45deg, #efe2d3 45deg 90deg, #c9ab8e 90deg 135deg, #f3e8d9 135deg 180deg, #d6c2a8 180deg 225deg, #efe2d3 225deg 270deg, #c9ab8e 270deg 315deg, #f3e8d9 315deg); box-shadow: 0 5px 15px #503b2d1f; }
+    .topic-wheel.spinning { animation: topic-spin 1.15s cubic-bezier(.16,.76,.24,1) both; }
+    @keyframes topic-spin { to { transform: rotate(1080deg); } }
+    .topic-wheel-center { width: 72%; min-height: 72%; display: grid; place-items: center; padding: 12px; border: 1px solid #b99a7c; border-radius: 50%; background: var(--white); color: var(--dark); font: 13px/1.3 var(--serif); text-align: center; }
+    .topic-copy h3 { margin: 0 0 7px; }
+    .topic-copy p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .topic-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    .topic-controls button:disabled { opacity: .55; cursor: wait; }
+    .timer-settings { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 7px 0 12px; color: var(--muted); font-size: 10px; }
+    .timer-settings input { width: 70px; padding: 7px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); text-align: center; }
+    .flashcard-source { margin: -4px 0 8px; color: var(--muted); font-size: 9px; }
+    .flash-face small { max-width: 100%; }
+    .level-row { display: flex; gap: 5px; margin: 13px 0; }
+    .level { border: 1px solid #d2c0ab; border-radius: 20px; padding: 6px 9px; background: transparent; font-size: 9px; }
+    .level.active { background: var(--dark); border-color: var(--dark); color: white; }
+    .language p { font: 16px/1.4 var(--serif); }
+    .form-label { display: block; margin: 9px 0 5px; color: var(--muted); font-size: 9px; font-weight: 700; }
+    .language .field { padding: 8px; font-size: 10px; }
+    .language-status { margin: 11px 0 0; color: var(--muted); font-size: 10px !important; }
+    .language small { color: #806b58; font-size: 10px; }
+    .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 14px; }
+    .week-day { min-height: 74px; padding: 8px 5px; border-radius: 7px; background: #f6f1e9; text-align: center; }
+    .week-day b { display: block; font-size: 9px; color: var(--muted); }
+    .week-day span { display: inline-block; margin-top: 10px; padding: 5px 4px; border-radius: 4px; background: #e5d2bd; font-size: 8px; }
+    .day-events { display: grid; gap: 4px; margin-top: 8px; }
+    .study-event { display: flex; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px; border-radius: 4px; background: #e5d2bd; font-size: 8px; overflow-wrap: anywhere; }
+    .study-event button { padding: 0 2px; }
+    .timer-display { font: 51px var(--serif); text-align: center; margin: 16px 0; letter-spacing: .04em; }
+    .timer-controls { display: flex; justify-content: center; gap: 8px; }
+    .pet { margin: 15px auto 6px; height: 88px; width: 88px; display: grid; place-items: center; border: 0; border-radius: 50% 50% 42% 42%; background: #f1e7d9; font-size: 45px; box-shadow: inset 0 -7px #dfceb8; }
+    .pet-choices { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; margin-top: 10px; }
+    .pet-choices button { width: 29px; height: 29px; border: 1px solid transparent; border-radius: 50%; background: #f8f2e9; font-size: 16px; }
+    .pet-choices button.active { border-color: var(--terra); background: #fffaf3; }
+    .assistant-empty { min-height: 65px; padding: 13px 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .pet-card p { color: var(--muted); font-size: 10px; }
+    .flash-face { min-height: 110px; display: grid; place-items: center; text-align: center; font: 23px var(--serif); cursor: pointer; }
+    .flash-face small { display: block; margin-top: 7px; font: 10px var(--sans); color: var(--muted); }
+    .schedule-list { margin-top: 13px; display: grid; gap: 8px; }
+    .schedule-row { display: flex; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 10px; }
+    .schedule-row time { width: 42px; color: var(--terra); font-weight: 700; }
+    .journal-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(230px, .75fr); gap: 16px; }
+    .notebook { background: #fffdf8; min-height: 480px; border: 1px solid #e6ddce; border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+    .notebook-top { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+    .notebook-top strong { font: 17px var(--serif); }
+    .page-controls { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 10px; }
+    .page-controls button { border: 1px solid var(--line); border-radius: 50%; background: white; width: 27px; height: 27px; }
+    .mode-switch { display: inline-flex; gap: 3px; padding: 3px; border-radius: 30px; background: #f1e8dc; }
+    .mode-switch button { border: 0; border-radius: 20px; background: transparent; padding: 7px 11px; font-size: 9px; color: var(--muted); }
+    .mode-switch button.active { background: white; color: var(--dark); box-shadow: 0 2px 6px #503b2d15; }
+    .paper { min-height: 410px; padding: 28px 34px; background-image: radial-gradient(#d7c9b8 0.75px, transparent .75px); background-size: 18px 18px; background-position: 0 5px; }
+    .paper-date { margin-bottom: 18px; color: var(--terra); font: italic 17px var(--serif); }
+    .paper textarea { width: 100%; height: 260px; resize: vertical; border: 0; background: transparent; line-height: 26px; font: 13px/26px var(--sans); outline: none; }
+    .journal-attachments { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 14px; }
+    .journal-attachments img { max-width: 180px; max-height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+    .journal-lock-note { margin: 10px 0 0; }
+    .monthly-review { margin-top: 18px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); box-shadow: var(--shadow); }
+    .monthly-review-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 17px; }
+    .monthly-review-head h2 { margin: 6px 0 0; }
+    .monthly-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .monthly-field { display: grid; gap: 6px; }
+    .monthly-field label { color: var(--muted); font-size: 10px; font-weight: 700; }
+    .monthly-field textarea { min-height: 74px; resize: vertical; }
+    .monthly-field.wide { grid-column: 1 / -1; }
+    .monthly-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 15px; }
+    .monthly-private { color: var(--muted); font-size: 9px; line-height: 1.5; }
+    .letter-sheet { position: relative; margin-top: 12px; padding: 20px; border: 1px solid #e3d3be; background: #fff8e9; box-shadow: 3px 4px 0 #e7dac7; }
+    .letter-sheet:before { content: ""; position: absolute; inset: 8px; border: 1px solid #e9dcc8; pointer-events: none; }
+    .letter-sheet textarea { position: relative; min-height: 145px; line-height: 1.7; font: italic 14px/1.7 var(--serif); background: transparent; }
+    .letter-envelope { position: relative; height: 62px; margin: 13px -2px 0; border: 1px solid #d5c1a8; background: #f0e2cf; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+    .letter-envelope:before, .letter-envelope:after { content: ""; position: absolute; top: -1px; width: 52%; height: 100%; border-bottom: 1px solid #d5c1a8; }
+    .letter-envelope:before { left: 0; border-right: 1px solid #d5c1a8; transform: skewY(29deg); transform-origin: top left; }
+    .letter-envelope:after { right: 0; border-left: 1px solid #d5c1a8; transform: skewY(-29deg); transform-origin: top right; }
+    .letter-seal { position: absolute; z-index: 1; left: 50%; top: 50%; width: 32px; height: 32px; display: grid; place-items: center; transform: translate(-50%, -50%); border: 1px solid #a34f3a; border-radius: 50%; background: #b86f4b; color: #fff8e9; font: 16px var(--serif); box-shadow: 0 2px 5px #503b2d35; }
+    .letter-photos { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+    .letter-photos img { width: 55px; height: 55px; object-fit: cover; border-radius: 6px; border: 1px solid #e3d3be; }
+    .weather-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .weather-option { padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); text-align: left; }
+    .weather-option:hover { border-color: var(--terra); }
+    .theme-choice { display: flex; gap: 8px; }
+    .theme-choice .btn.active { border-color: var(--terra); box-shadow: 0 0 0 1px var(--terra); }
+    body[data-theme="dark"] {
+      --cream: #1e1b19; --beige: #29231f; --sand: #40352d; --coffee: #b99a7c;
+      --brown: #d0aa89; --dark: #f4e9dc; --terra: #d58d68; --white: #2b2723;
+      --muted: #b7a899; --line: rgba(245,231,216,.14); --shadow: 0 12px 35px rgba(0,0,0,.24);
+      color-scheme: dark;
+    }
+    body[data-theme="dark"] .sidebar,
+    body[data-theme="dark"] .mobile-nav { background: #25211e; }
+    body[data-theme="dark"] .nav-item.active,
+    body[data-theme="dark"] .icon-button,
+    body[data-theme="dark"] .card,
+    body[data-theme="dark"] .personal-list,
+    body[data-theme="dark"] .mini-panel,
+    body[data-theme="dark"] .side-card,
+    body[data-theme="dark"] .settings-content,
+    body[data-theme="dark"] .settings-menu,
+    body[data-theme="dark"] .modal,
+    body[data-theme="dark"] .notebook,
+    body[data-theme="dark"] .monthly-review { background: var(--white); }
+    body[data-theme="dark"] .privacy-note,
+    body[data-theme="dark"] .permission-note,
+    body[data-theme="dark"] .plan-empty,
+    body[data-theme="dark"] .week-day,
+    body[data-theme="dark"] .today-plan-item,
+    body[data-theme="dark"] .list-entry-form input,
+    body[data-theme="dark"] .field,
+    body[data-theme="dark"] .chat-form input { background: #211e1b; }
+    body[data-theme="dark"] .settings-menu button.active,
+    body[data-theme="dark"] .mode-switch,
+    body[data-theme="dark"] .mode-switch button.active,
+    body[data-theme="dark"] .page-controls button,
+    body[data-theme="dark"] .habit-days button { background: #39312b; }
+    body[data-theme="dark"] .social-hero,
+    body[data-theme="dark"] .assistant,
+    body[data-theme="dark"] .book-card,
+    body[data-theme="dark"] .topic-card,
+    body[data-theme="dark"] .language,
+    body[data-theme="dark"] .timer-card,
+    body[data-theme="dark"] .pet-card,
+    body[data-theme="dark"] .flashcard,
+    body[data-theme="dark"] .quote-card,
+    body[data-theme="dark"] .song-card,
+    body[data-theme="dark"] .note-card,
+    body[data-theme="dark"] .goal-card,
+    body[data-theme="dark"] .reminder-card { background: #342d27; }
+    body[data-theme="dark"] .paper { background-color: #292522; background-image: radial-gradient(#51463c 0.75px, transparent .75px); }
+    body[data-theme="dark"] .letter-preview,
+    body[data-theme="dark"] .letter-sheet { background: #373027; }
+    body[data-theme="dark"] .letter-envelope { background: #3a3028; }
+    body[data-theme="dark"] .dictionary-cover { background: linear-gradient(90deg, #544336, #40362e); color: var(--dark); }
+    body[data-theme="dark"] .dictionary-page,
+    body[data-theme="dark"] .dictionary-page + .dictionary-page { background: #302a24; }
+    body[data-theme="dark"] .empty-board { background: rgba(43,39,35,.55); }
+    body[data-theme="dark"] .privacy-chip { background: #374033; color: #c3d0b1; }
+    body[data-theme="dark"] .btn.soft { background: #40372f; }
+    body[data-theme="dark"] .btn.primary { color: #211b17; background: #d58d68; border-color: #d58d68; }
+    body[data-theme="dark"] .mobile-nav { background: rgba(37,33,30,.96); }
+    .side-stack { display: grid; gap: 14px; align-content: start; }
+    .side-card { padding: 18px; background: rgba(255,252,247,.78); border: 1px solid var(--line); border-radius: 13px; }
+    .side-card p { color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .habit-days { display: flex; justify-content: space-between; margin-top: 13px; }
+    .habit-days button { width: 27px; height: 27px; border: 1px solid var(--line); border-radius: 50%; background: white; color: var(--muted); font-size: 8px; }
+    .habit-days button.checked { background: var(--terra); color: white; border-color: var(--terra); }
+    .habit-item { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .habit-item:last-child { border-bottom: 0; }
+    .habit-item-head { display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;font-weight:600; }
+    .habit-item-head button { border:0;background:transparent;color:var(--muted); }
+    .bingo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+    .goal-cell { position:relative; }
+    .bingo .goal-cell > button:first-child { width:100%; min-height:59px; padding:7px; border:1px dashed var(--line); border-radius:7px; background:#fffaf3; font-size:9px; }
+    .bingo .goal-cell > button.done { background:#d8c6ae; text-decoration:line-through; color:#806b58; }
+    .goal-remove { position:absolute;top:2px;right:2px;border:0;background:transparent;color:var(--muted);font-size:12px; }
+    .jar-wrap { display: flex; align-items: center; gap: 15px; }
+    .jar { position: relative; width: 58px; height: 71px; flex: 0 0 auto; border: 2px solid #b79b7d; border-radius: 9px 9px 18px 18px; overflow: hidden; background: #f8f2e7; }
+    .jar:before { content: ""; position: absolute; top: 0; height: 8px; width: 36px; left: 9px; border-radius: 3px; background: #b79b7d; }
+    .jar-fill { position: absolute; bottom: 0; width: 100%; height: 48%; background: #d9b98e; transition: height .4s; }
+    .jar-fill:after { content: "✦"; position: absolute; top: 5px; left: 20px; color: #fff9e8; }
+    .privacy-chip { display: inline-flex; gap: 5px; align-items: center; padding: 6px 8px; border-radius: 20px; background: #e8eee1; color: #66734f; font-size: 9px; }
+    .social-hero { padding: 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; border-radius: 15px; background: #e9ddcf; }
+    .social-hero h2 { margin: 7px 0; font-size: 29px; }
+    .social-hero p { margin: 0; color: #806b58; font-size: 11px; }
+    .social-seal { width: 76px; height: 76px; flex: 0 0 auto; border: 1px solid #b89a7b; border-radius: 50%; display: grid; place-items: center; color: var(--terra); font: 31px var(--serif); transform: rotate(-12deg); }
+    .social-grid { margin-top: 16px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 15px; }
+    .letter-panel, .shared-panel { padding: 21px; min-height: 300px; }
+    .letter-preview { margin-top: 15px; padding: 19px; min-height: 165px; border: 1px solid #e3d3be; border-radius: 5px; background: #fff8e9; box-shadow: 3px 4px 0 #e7dac7; }
+    .letter-preview p { max-width: 350px; font: italic 14px/1.7 var(--serif); color: #705944; }
+    .letter-meta { display: flex; justify-content: space-between; margin-top: 12px; color: var(--muted); font-size: 9px; }
+    .shared-entry { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .shared-entry:last-child { border-bottom: 0; }
+    .shared-entry .avatar { width: 30px; height: 30px; font-size: 13px; }
+    .shared-entry p { margin: 4px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .permission-note { margin-top: 14px; padding: 12px; border-radius: 9px; background: #f5eee4; color: #806b58; font-size: 10px; line-height: 1.5; }
+    .settings-grid { display: grid; grid-template-columns: 220px 1fr; gap: 16px; }
+    .settings-menu { padding: 12px; display: grid; gap: 4px; align-content: start; }
+    .settings-menu button { text-align: left; border: 0; background: transparent; border-radius: 7px; padding: 10px; font-size: 10px; }
+    .settings-menu button.active { background: #f0e6da; }
+    .settings-content { padding: 24px; min-height: 370px; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .setting-row strong { display: block; font-size: 11px; }
+    .setting-row small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; }
+    .toggle { appearance: none; width: 34px; height: 19px; border-radius: 20px; background: #d7c9b9; position: relative; cursor: pointer; transition: .2s; }
+    .toggle:after { content: ""; position: absolute; width: 13px; height: 13px; border-radius: 50%; background: white; top: 3px; left: 3px; transition: .2s; }
+    .toggle:checked { background: var(--terra); }
+    .toggle:checked:after { left: 18px; }
+    .mobile-nav { display: none; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 20; display: none; place-items: center; padding: 20px; background: rgba(49,37,29,.42); backdrop-filter: blur(4px); }
+    .modal-backdrop.open { display: grid; }
+    .modal { width: min(440px, 100%); padding: 24px; border-radius: 15px; background: var(--white); box-shadow: 0 25px 80px #30241d45; animation: appear .2s ease; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-head h3 { margin: 0; }
+    .close-modal { border: 0; background: transparent; font-size: 20px; color: var(--muted); }
+    .modal textarea { min-height: 100px; resize: vertical; }
+    .modal-actions { display: flex; justify-content: end; gap: 8px; margin-top: 14px; }
+    .toast { position: fixed; z-index: 30; right: 24px; bottom: 24px; max-width: calc(100vw - 48px); padding: 12px 16px; color: white; background: var(--dark); border-radius: 9px; font-size: 11px; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transform: translateY(8px); transition: .25s; }
+    .toast.show { opacity: 1; transform: none; }
+    @media (max-width: 1050px) {
+      .sidebar { width: 215px; flex-basis: 215px; }
+      .page { padding-left: 28px; padding-right: 28px; }
+      .topbar { padding: 0 28px; }
+      .moodboard { grid-auto-rows: 108px; }
+      .span-3 { grid-column: span 4; } .span-5 { grid-column: span 6; }
+      .board-photo-tall { display: none; }
+      .assistant { grid-column: span 12; grid-row: auto; }
+      .dictionary, .language { grid-column: span 6; }
+      .planner { grid-column: span 7; } .timer-card { grid-column: span 5; }
+    }
+    @media (max-width: 720px) {
+      .app { display: block; padding-bottom: 66px; }
+      .sidebar { display: none; }
+      .topbar { height: 58px; padding: 0 18px; }
+      .mobile-brand-logo { display: block; width: 44px; height: 50px; margin-right: auto; object-fit: contain; }
+      .crumb { display: none; }
+      .page { padding: 25px 17px 35px; }
+      .mobile-nav { display: flex; position: fixed; z-index: 10; bottom: 0; left: 0; right: 0; height: 63px; padding: 5px 8px calc(5px + env(safe-area-inset-bottom)); justify-content: space-around; background: rgba(247,241,232,.96); border-top: 1px solid var(--line); backdrop-filter: blur(12px); }
+      .mobile-nav button { border: 0; background: transparent; display: grid; gap: 3px; place-items: center; color: var(--muted); font-size: 9px; }
+      .mobile-nav button.active { color: var(--terra); }
+      .mobile-nav span:first-child { font-size: 17px; }
+      .welcome { align-items: start; flex-direction: column; margin-bottom: 22px; }
+      .welcome-actions { width: 100%; }
+      .welcome-actions .btn { flex: 1; }
+      .moodboard { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 104px; gap: 10px; }
+      .span-3, .span-4 { grid-column: span 3; }
+      .span-5, .span-6 { grid-column: span 6; }
+      .row-3 { grid-row: span 2; }
+      .board-photo-tall { display: block; }
+      .delete-card { opacity: 1; }
+      .bottom-grid { grid-template-columns: 1fr; }
+      .bottom-grid, .mini-panel, .timeline { min-width: 0; }
+      .module-head { align-items: start; flex-direction: column; }
+      .module-grid { gap: 10px; }
+      .assistant, .planner { grid-column: span 12; }
+      .dictionary, .language { grid-column: span 6; }
+      .timer-card { grid-column: span 12; }
+      .pet-card { grid-column: span 6; }
+      .flashcard, .schedule { grid-column: span 6; }
+      .topic-card { grid-column: span 12; }
+      .topic-layout { grid-template-columns: 1fr; justify-items: center; gap: 14px; }
+      .topic-copy { text-align: center; }
+      .topic-controls { justify-content: center; }
+      .dictionary-book { grid-template-columns: 1fr; }
+      .dictionary-page + .dictionary-page { border-left: 0; border-top: 2px solid #dfcfbb; }
+      .module-card { padding: 15px; }
+      .journal-layout { grid-template-columns: 1fr; }
+      .monthly-review { padding: 18px; }
+      .monthly-review-head { align-items: start; flex-direction: column; }
+      .monthly-fields { grid-template-columns: 1fr; }
+      .monthly-field.wide { grid-column: auto; }
+      .notebook { min-height: 420px; }
+      .paper { min-height: 350px; padding: 24px 20px; }
+      .paper textarea { height: 230px; }
+      .side-stack { grid-template-columns: 1fr 1fr; }
+      .social-grid { grid-template-columns: 1fr; }
+      .settings-grid { grid-template-columns: 1fr; }
+      .settings-menu { display: flex; overflow: auto; }
+      .settings-menu button { white-space: nowrap; }
+      .settings-content { padding: 17px; }
+    }
+    @media (max-width: 420px) {
+      .page { padding-left: 13px; padding-right: 13px; }
+      .moodboard { grid-auto-rows: 96px; gap: 8px; }
+      .board-card { padding: 13px; }
+      .quote-card blockquote { font-size: 16px; }
+      .span-3 { grid-column: span 3; }
+      .dictionary, .language { grid-column: span 12; }
+      .week-day { min-height: 64px; }
+      .week-day span { font-size: 7px; }
+      .side-stack { grid-template-columns: 1fr; }
+      .social-hero { padding: 20px; }
+      .social-seal { width: 56px; height: 56px; font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Ana gezinme">
+      <div class="brand">
+        <img class="brand-mark" src="assets/reverie-logo.png" alt="REVERIE logosu">
+        <div><div class="brand-name">REVERIE</div><div class="brand-caption">Kişisel dijital evrenin</div></div>
+      </div>
+      <div class="nav-label">Evrenin</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span>Evim</span></button>
+        <button class="nav-item" data-page="student"><span class="nav-icon">✳</span><span>Öğrenci paketi</span></button>
+        <button class="nav-item" data-page="journal"><span class="nav-icon">▤</span><span>Günlük</span></button>
+        <button class="nav-item" data-page="social"><span class="nav-icon">✉</span><span>Sosyal</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="nav-label">Kişisel</div>
+        <nav class="nav"><button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Ayarlar</span></button></nav>
+        <div class="privacy-note"><strong>◉ &nbsp;Sadece sana özel</strong><p>Alanını varsayılan olarak yalnızca sen görürsün. Neyi, kiminle paylaşacağına sen karar verirsin.</p></div>
+        <button class="profile-mini" data-page="settings" aria-label="Profil ayarlarını aç"><div class="avatar user-initial">R</div><div><strong class="user-name">Profilini düzenle</strong><small id="profileSummary">Kişisel alanın ✿</small></div></button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><img class="mobile-brand-logo" src="assets/reverie-logo.png" alt="REVERIE logosu"><div class="crumb" id="crumb">Evim &nbsp; / &nbsp; Bugün</div><div class="top-actions"><button class="icon-button" aria-label="Ara" id="searchBtn">⌕</button><button class="icon-button" aria-label="Bildirimler" id="noticeBtn">♧</button><div class="avatar user-initial">R</div></div></header>
+      <section class="page active" id="page-home">
+        <div class="welcome">
+          <div><div class="eyebrow" id="todayDate"></div><h1>Kendin olmak için<br><i>küçük bir alan. <span id="welcomeGreeting">Hoş geldin.</span></i></h1><p>Derin bir nefes al. Dünyan seni bıraktığın yerde bekliyor.</p><p class="birthday-note" id="birthdayNote" hidden>✧ Bugün senin günün. Dilediğin gibi kutla. ✧</p></div>
+          <div class="welcome-actions"><button class="btn date-pill" id="weatherBtn">☼ &nbsp; Hava durumunu seç</button><button class="btn primary" id="addWidgetBtn">＋ &nbsp; Evime ekle</button></div>
+        </div>
+        <div class="section-heading"><h2>İlham panon</h2><button class="text-button" id="rearrangeBtn">↗ &nbsp; Evini düzenle</button></div>
+        <div class="moodboard" id="moodboard">
+          <div class="empty-board" id="boardEmpty"><div class="empty-board-inner"><div class="empty-board-mark">✧</div><h3>Panon henüz boş</h3><p>Fotoğraflarını, notlarını, hedeflerini ve aklında tutmak istediklerini buraya ekle. Bu alanı yalnızca sen doldurursun.</p><button class="btn primary" id="emptyAddBtn">＋ İlk kartını ekle</button></div></div>
+        </div>
+        <section class="personal-lists">
+          <div class="section-heading"><div><h2>Listelerim</h2><p class="subheading" style="margin:5px 0 0">Kitap, film, gezi veya kendi seçtiğin başka bir liste oluştur.</p></div><button class="btn primary" id="addListBtn">＋ Yeni liste oluştur</button></div>
+          <div class="list-grid" id="listGrid"></div>
+          <div class="empty-board" id="listsEmpty" style="min-height:150px"><div class="empty-board-inner"><div class="empty-board-mark">＋</div><h3>Henüz listen yok</h3><p>Kendi başlığını belirle; listene istediğin maddeleri ekle.</p></div></div>
+        </section>
+        <div class="bottom-grid">
+          <section class="mini-panel"><div class="section-heading" style="margin:0"><h3>Bugünümün planı</h3><button class="btn soft" id="addTodayPlanBtn">＋ Plana ekle</button></div>
+            <div id="todayPlanEmpty" class="plan-empty">Bugün için henüz bir plan eklemedin.</div><div class="today-plan-list" id="todayPlanList"></div>
+          </section>
+          <section class="mini-panel"><div class="section-heading" style="margin:0"><h3>Özel alanın</h3><span class="privacy-chip">◉ Sadece sen</span></div><p class="daily-advice" id="dailyAdvice"></p><div class="daily-advice-date" id="dailyAdviceDate"></div></section>
+        </div>
+      </section>
+      <section class="page" id="page-student">
+        <div class="module-head"><div><div class="eyebrow">Merakın, kendi ritminde</div><h1>Öğrenci paketi</h1><p class="subheading">Öğrendiklerine eşlik edecek yumuşak bir düzen.</p></div></div>
+        <div class="module-grid">
+          <article class="card module-card assistant" id="assistantCard" tabindex="0" aria-label="Öğrenme asistanı sohbetini aç"><div class="card-kicker">✧ &nbsp; Öğrenme arkadaşı <span class="privacy-chip">Özel oturum</span></div><h3 style="margin-top:9px">Sor, keşfet, anla.</h3>
+            <p class="assistant-empty">Sohbeti başlatmak için bu alana tıkla. API bağlantısı eklendiğinde mesajlaşma burada açılacak.</p><button class="btn primary" id="openAssistantChat">Sohbeti aç →</button>
+          </article>
+          <article class="card module-card dictionary" id="dictionaryCard"><div class="card-kicker">01 &nbsp; Cep sözlüğüm</div><div class="dictionary-cover"><strong>Benim sözlüğüm</strong><small id="dictionarySummary">Kelimelerin burada birikecek</small></div><div class="dictionary-actions"><button class="btn primary" id="openDictionaryBook">📖 Sözlüğümü aç</button></div></article>
+          <article class="card module-card language"><div class="card-kicker">02 &nbsp; Dil bahçesi <span>🌱</span></div><h3 style="margin-top:10px">Öğrenme tercihlerin</h3><label class="form-label" for="languageSelect">Öğreneceğin dil</label><select class="field" id="languageSelect"><option value="">Dil seç</option><option>İngilizce</option><option>Fransızca</option><option>Almanca</option><option>İspanyolca</option><option>İtalyanca</option><option>Japonca</option><option>Türkçe</option><option>Başka bir dil</option></select><label class="form-label" for="nativeLanguageSelect">Ana dilin</label><select class="field" id="nativeLanguageSelect"><option value="">Ana dilini seç</option><option>Türkçe</option><option>İngilizce</option><option>Fransızca</option><option>Almanca</option><option>İspanyolca</option><option>İtalyanca</option><option>Arapça</option><option>Rusça</option><option>Japonca</option><option>Başka bir dil</option></select><label class="form-label" for="levelSelect">CEFR seviyesi</label><select class="field" id="levelSelect"><option value="">Seviye seç</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select><button class="btn soft" id="saveLanguage" style="margin-top:10px">Tercihleri kaydet</button><p class="language-status" id="languageStatus">Dilini ve seviyeni seçtiğinde burada görünecek.</p></article>
+          <article class="card module-card planner"><div class="card-kicker">03 &nbsp; Haftalık çalışma planı <button class="text-button" id="planAdd">＋ Planına ekle</button></div><div class="week" id="studyWeek">
+            <div class="week-day" data-day="Pazartesi"><b>PZT</b><div class="day-events"></div></div><div class="week-day" data-day="Salı"><b>SAL</b><div class="day-events"></div></div><div class="week-day" data-day="Çarşamba"><b>ÇAR</b><div class="day-events"></div></div><div class="week-day" data-day="Perşembe"><b>PER</b><div class="day-events"></div></div><div class="week-day" data-day="Cuma"><b>CUM</b><div class="day-events"></div></div><div class="week-day" data-day="Cumartesi"><b>CMT</b><div class="day-events"></div></div><div class="week-day" data-day="Pazar"><b>PAZ</b><div class="day-events"></div></div>
+          </div></article>
+          <article class="card module-card timer-card"><div class="card-kicker">04 &nbsp; Odaklanma bahçesi <span>Çalışma / mola</span></div><div class="timer-display" id="timerDisplay">25:00</div><div class="timer-settings"><label for="pomodoroMinutes">Odak süresi</label><input id="pomodoroMinutes" type="number" min="1" max="180" step="1" value="25" aria-label="Pomodoro odak süresi dakika"><span>dk</span><button class="btn soft" id="savePomodoroDuration">Süreyi ayarla</button></div><div class="timer-controls"><button class="btn primary" id="timerToggle">Odaklanmaya başla</button><button class="btn" id="timerReset">Sıfırla</button></div></article>
+          <article class="card module-card flashcard"><div class="card-kicker">05 &nbsp; Sözlükten kelime kartlarım <span><button class="text-button" id="openCardsDictionary">Sözlüğe git ↗</button> <button class="text-button" id="nextCard" style="display:none">Sonraki ↗</button></span></div><p class="flashcard-source">Kartlar sözlüğüne eklediğin kelimelerden oluşur.</p><div class="flash-face" id="flashFace" role="button" tabindex="0" aria-label="Kelime kartı yok; sözlüğe kelime ekle">Sözlüğüne kelime eklediğinde kartların burada görünür.</div></article>
+          <article class="card module-card topic-card"><div class="card-kicker">06 &nbsp; Araştırma alanı <span>100 konu</span></div><div class="topic-layout"><div class="topic-wheel-wrap"><span class="topic-pointer">▼</span><div class="topic-wheel" id="topicWheel"><div class="topic-wheel-center" id="topicResult">Bir araştırma konusu seç</div></div></div><div class="topic-copy"><h3>Konu çarkı</h3><p>Merakını takip et: çarkı döndür veya beklemeden doğrudan rastgele bir konu seç. Seçilen başlık araştırma fikri olarak saklanır.</p><div class="topic-controls"><button class="btn primary" id="spinTopicBtn">⟳ Çarkı çevir</button><button class="btn" id="pickTopicBtn">Direkt konu seç</button></div></div></div></article>
+          <article class="card module-card pet-card"><div class="card-kicker">07 &nbsp; Öğrenme arkadaşın</div><button class="pet" id="pet" aria-label="Evcil hayvan sohbetini aç">🐾</button><h3 style="font-size:15px" id="petName">Bir arkadaş seç</h3><p>Seçtiğin hayvana dokun, sohbet alanı açılsın.</p><div class="pet-choices" id="petChoices"><button aria-label="Kedi seç" data-pet="🐱">🐱</button><button aria-label="Köpek seç" data-pet="🐶">🐶</button><button aria-label="Tavşan seç" data-pet="🐰">🐰</button><button aria-label="Tilki seç" data-pet="🦊">🦊</button><button aria-label="Ayı seç" data-pet="🐻">🐻</button><button aria-label="Panda seç" data-pet="🐼">🐼</button><button aria-label="Kaplumbağa seç" data-pet="🐢">🐢</button><button aria-label="Kurbağa seç" data-pet="🐸">🐸</button></div></article>
+        </div>
+      </section>
+      <section class="page" id="page-journal">
+        <div class="module-head"><div><div class="eyebrow">Düşüncelerinin usulca toplandığı yer</div><h1>Günlük odan</h1><p class="subheading">Bugün için bir sayfa, bütün günlerin için bir yer.</p></div><span class="privacy-chip">◉ Bu günlük sana özel</span></div>
+        <div class="journal-layout">
+          <section class="notebook"><div class="notebook-top"><div><strong id="plannerTitle"></strong><div style="font-size:9px;color:var(--muted);margin-top:4px">Senin sayfan, senin ritmin</div></div><div class="page-controls"><button id="prevPage" aria-label="Önceki sayfa">‹</button><span>Sayfa <b id="pageNum">01</b></span><button id="nextPage" aria-label="Sonraki sayfa">›</button></div></div>
+            <div class="paper"><div class="paper-date" id="paperDate">Bugün için küçük bir not ✿</div><textarea id="journalText" placeholder="İçinden geçenleri bu sayfaya bırak..."></textarea><div class="journal-attachments" id="journalAttachments"></div></div>
+          </section>
+          <div class="side-stack">
+            <section class="side-card"><div class="card-kicker">Planlayıcı türü</div><div class="mode-switch" style="margin-top:12px"><button class="active" data-mode="dated">Tarihli</button><button data-mode="undated">Tarihsiz</button></div><p style="margin:12px 0 0">Tam da olduğun yerden başlayan bir sayfa. Fotoğraflar, çizimler ve saklamak istediğin kelimeler ekle.</p><button class="btn soft" style="width:100%;margin-top:10px" id="photoAttach">＋ Fotoğraf ekle</button></section>
+            <section class="side-card"><div class="card-kicker">Alışkanlık takibim</div><div id="habitList"></div><button class="btn soft" id="addHabitBtn" style="width:100%;margin-top:10px">＋ Alışkanlık ekle</button></section>
+            <section class="side-card"><div class="card-kicker">Hedef tombalam</div><div class="bingo" id="bingo"></div><button class="btn soft" id="addBingoGoal" style="width:100%;margin-top:10px">＋ Hedef ekle</button></section>
+            <section class="side-card"><div class="card-kicker">Birikim kavanozum</div><div class="plan-empty" id="savingsEmpty">Henüz birikim hedefi belirlemedin.</div><div class="jar-wrap" id="savingsProgress" style="display:none;margin-top:12px"><div class="jar"><div class="jar-fill" id="jarFill"></div></div><div><h3 style="margin:0" id="savingsTitle"></h3><p style="margin:5px 0 0" id="savingsAmounts"></p><button class="text-button" id="addSavings">＋ Birikim ekle</button></div></div><button class="btn soft" id="createSavingsBtn" style="width:100%;margin-top:10px">＋ Hedef belirle</button></section>
+            <section class="side-card"><div class="card-kicker">Günlük kilidi</div><p class="journal-lock-note">İsteğe bağlı kilit, yalnızca bu tarayıcıdaki ekranı korur; günlük verilerini şifrelemez.</p><button class="btn soft" id="journalLockBtn" style="width:100%">Günlüğü kilitle</button><button class="text-button" id="removeJournalLock" style="display:none;margin-top:8px">Kilit ayarını kaldır</button></section>
+          </div>
+        </div>
+        <section class="monthly-review">
+          <div class="monthly-review-head"><div><div class="eyebrow">Kendine dönüp bak</div><h2>Aylık değerlendirmem</h2><p class="subheading" style="margin:7px 0 0">Her ayın şarkısı, sözü ve mektubu yalnızca bu özel alanda saklanır.</p></div><label class="form-label" for="reviewMonth">Ay seç<input class="field" id="reviewMonth" type="month"></label></div>
+          <div class="monthly-fields">
+            <div class="monthly-field"><label for="reviewSong">Ayın şarkısı</label><input class="field" id="reviewSong" maxlength="120" placeholder="Bu ay sana eşlik eden şarkı"></div>
+            <div class="monthly-field"><label for="reviewWord">Ayın kelimesi</label><input class="field" id="reviewWord" maxlength="60" placeholder="Bu ayı anlatan kelime"></div>
+            <div class="monthly-field"><label for="reviewBook">Ayın kitabı</label><input class="field" id="reviewBook" maxlength="120" placeholder="Bu ay okuduğun kitap"></div>
+            <div class="monthly-field"><label for="reviewFilm">Ayın filmi</label><input class="field" id="reviewFilm" maxlength="120" placeholder="Bu ay izlediğin film"></div>
+            <div class="monthly-field wide"><label for="reviewQuote">Ayın sözü</label><textarea class="field" id="reviewQuote" maxlength="300" placeholder="Aklında kalan bir söz"></textarea></div>
+            <div class="monthly-field"><label for="reviewDate">Favori anının tarihi</label><input class="field" id="reviewDate" type="date"></div>
+            <div class="monthly-field wide"><label for="reviewLetter">Ayın mektubu · yalnızca bu günlükte</label><textarea class="field" id="reviewLetter" maxlength="2000" placeholder="Bu aya, kendine ya da saklamak istediğin bir ana yaz..."></textarea></div>
+          </div>
+          <div class="monthly-actions"><span class="monthly-private">Bu mektup sosyal mektuplarına eklenmez; seçtiğin aya ait olarak bu tarayıcıda saklanır.</span><button class="btn primary" id="saveMonthlyReview">Ayı kaydet</button></div>
+        </section>
+      </section>
+      <section class="page" id="page-social">
+        <div class="social-hero"><div><div class="eyebrow">Evi gibi hissettiren insanlar için</div><h2>Bazı şeyler daha güzel<br><i>paylaşınca.</i></h2><p>Mektuplar, küçük anılar ve buluşabileceğiniz ortak bir yer.</p></div><div class="social-seal">R</div></div>
+        <div class="social-grid">
+          <section class="card letter-panel"><div class="card-kicker">✉ &nbsp; Mektuplar, acele etmeden <span class="privacy-chip">Önce izin</span></div><h3 style="margin-top:10px">Mektup arşivin</h3><div class="letter-preview" id="letterPreview"><p>Henüz mektup yok. İlk mektubunu yazdığında burada görünecek.</p></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn primary" id="writeLetter">Mektup yaz</button><button class="btn" id="letterArchive">Arşiv</button></div></section>
+          <section class="card shared-panel"><div class="card-kicker">▤ &nbsp; Ortak anılar <span>Özel paylaşım</span></div><h3 style="margin-top:10px">Ortak günlüğün</h3><div class="permission-note">Henüz ortak bir günlüğün yok. Paylaşım başlatmadan önce katılımcıları davet etmen gerekir.</div><button class="btn soft" id="openShared" style="margin-top:14px">Ortak günlük oluştur →</button></section>
+        </div>
+        <div class="permission-note">♡ &nbsp; Gizlilik notu: kabul etmeyi seçtiğin bir davet olmadan kimse sana buradan yazamaz. Mektuplarını ve paylaşılan sayfalarını yönetme hakkı daima sende.</div>
+      </section>
+      <section class="page" id="page-settings">
+        <div class="module-head"><div><div class="eyebrow">Burası sana ait hissettirsin</div><h1>Ayarların</h1><p class="subheading">Evrenini yuvana dönüştüren küçük seçimler.</p></div></div>
+        <div class="settings-grid"><div class="card settings-menu"><button class="active">Profilin</button><button>Ben kimim?</button><button>Kendime mektuplar</button><button>Görünüm</button><button>Gizlilik ve güvenlik</button><button>Bildirimler</button><button>Hesap</button></div>
+          <section class="card settings-content">
+            <div class="card-kicker">Biraz da senden</div><h3 style="margin-top:9px">Profilin</h3>
+            <div class="setting-row"><div><strong>Adın</strong><small>Selamlamada ve profilinde görünsün</small></div><input class="field" id="profileName" style="max-width:220px" placeholder="Adını yaz" aria-label="Profil adı" maxlength="40"></div>
+            <div class="setting-row"><div><strong>Kendini anlat</strong><small>Sadece sana ait birkaç kelime</small></div><textarea class="field" id="profileIntro" style="max-width:300px;min-height:70px" placeholder="Neleri seviyorsun? Neler sana iyi geliyor?" maxlength="240" aria-label="Kişisel tanıtım"></textarea></div>
+            <div class="setting-row"><div><strong>Doğum tarihin</strong><small>Yalnızca doğum gününde kutlama mesajı göstermek için kullanılır</small></div><input class="field" id="profileBirthDate" type="date" style="max-width:190px" aria-label="Doğum tarihi"></div>
+            <div class="setting-row"><div><strong>Cinsiyet</strong><small>İstersen boş bırakabilirsin</small></div><div style="display:grid;gap:6px;max-width:220px;width:100%"><select class="field" id="profileGender" aria-label="Cinsiyet"><option value="">Seçmek istemiyorum</option><option value="Kadın">Kadın</option><option value="Erkek">Erkek</option><option value="Non-binary">Non-binary</option><option value="custom">Kendim yazacağım</option></select><input class="field" id="profileGenderCustom" style="display:none" maxlength="40" placeholder="Cinsiyet tanımın" aria-label="Kendi cinsiyet tanımın"></div></div>
+            <div style="display:flex;justify-content:end;padding:14px 0"><button class="btn primary" id="saveProfile">Profili kaydet</button></div>
+            <div class="setting-row"><div><strong>Görünüm</strong><small>Açık veya koyu modu seç</small></div><div class="theme-choice"><button class="btn active" id="lightThemeBtn" type="button">☼ Açık mod</button><button class="btn" id="darkThemeBtn" type="button">☾ Koyu mod</button></div></div>
+            <div class="setting-row"><div><strong>Varsayılan olarak özel</strong><small>Davet etmediğin sürece günlüklerin sana özel kalır.</small></div><input class="toggle" type="checkbox" checked aria-label="Varsayılan olarak özel"></div>
+            <div class="setting-row"><div><strong>Yapay zekâ öğrenme asistanı</strong><small>Sohbetlerinin öğrenme deneyimini geliştirmek için kullanılmasına karar ver.</small></div><input class="toggle" type="checkbox" aria-label="Yapay zekâ tercihi"></div>
+            <div class="setting-row"><div><strong>Nazik hatırlatmalar</strong><small>Planladığın anlar için küçük bir hatırlatma</small></div><input class="toggle" type="checkbox" checked aria-label="Nazik hatırlatmaları etkinleştir"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobil gezinme"><button class="active" data-page="home"><span>⌂</span>Evim</button><button data-page="student"><span>✳</span>Ders</button><button data-page="journal"><span>▤</span>Günlük</button><button data-page="social"><span>✉</span>Mektuplar</button><button data-page="settings"><span>⚙</span>Daha fazla</button></nav>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Küçük bir şey</h3><button class="close-modal" id="closeModal" aria-label="Kapat">×</button></div><div id="modalBody"></div><div class="modal-actions"><button class="btn" id="cancelModal">Şimdi değil</button><button class="btn primary" id="saveModal">Kaydet</button></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+    (function () {
+      var currentPage = "home", modalAction = null, pageNumber = 1, timer = null, timerRunning = false, timerPhase = "focus";
+      var pomodoroMinutes = loadStored("reverie-pomodoro-minutes", 25);
+      if (!Number.isInteger(pomodoroMinutes) || pomodoroMinutes < 1 || pomodoroMinutes > 180) pomodoroMinutes = 25;
+      var seconds = pomodoroMinutes * 60;
+      var pages = ["home", "student", "journal", "social", "settings"];
+      var labels = { home: "Evim", student: "Öğrenci paketi", journal: "Günlük odası", social: "Sosyal", settings: "Ayarlar" };
+      var profile = loadStored("reverie-profile", { name: "", intro: "", birthDate: "", gender: "" });
+      var boardItems = loadStored("reverie-board", []);
+      var personalLists = loadStored("reverie-lists", []);
+      var weather = loadStored("reverie-weather", "");
+      var todayPlans = loadStored("reverie-today-plan", []);
+      var studySessions = loadStored("reverie-study-plan", []);
+      var languagePrefs = loadStored("reverie-language", { language: "", level: "" });
+      var dictionaryEntries = loadStored("reverie-dictionary", []);
+      var legacyFlashcards = loadStored("reverie-flashcards", []);
+      var selectedResearchTopic = loadStored("reverie-research-topic", "");
+      var habits = loadStored("reverie-habits", []);
+      var bingoGoals = loadStored("reverie-bingo", []);
+      var savingsGoal = loadStored("reverie-savings", null);
+      var petChoice = loadStored("reverie-pet", "");
+      var monthlyReviews = loadStored("reverie-monthly-reviews", {});
+      var letters = loadStored("reverie-letters", []);
+      var journalLock = loadStored("reverie-journal-lock", null);
+      var journalLocked = !!(journalLock && journalLock.hash && journalLock.salt);
+      var theme = loadStored("reverie-theme", "light");
+      var currentFlashcard = 0, flashcardRevealed = false;
+      var researchTopics = [
+        "Feminizm", "Liberalizm", "Muhafazakârlık", "Sosyalizm", "Çevrecilik", "İnsan hakları", "Toplumsal cinsiyet eşitliği", "Dijital mahremiyet", "Medya okuryazarlığı", "Demokrasi",
+        "İklim adaleti", "İfade özgürlüğü", "Eğitimde fırsat eşitliği", "Çocuk hakları", "Engelli hakları", "Emek hakları", "Göç ve aidiyet", "Mülteci hakları", "Onarıcı adalet", "Yerel katılım",
+        "Dijital uçurum", "Yapay zekâ etiği", "Algoritmik önyargı", "Siber güvenlik farkındalığı", "Yanlış bilgiyle mücadele", "Sosyal medya ve iyi oluş", "Çevrimiçi mahremiyet", "Dijital ayak izi", "Teknolojide erişilebilirlik", "Geleceğin meslekleri",
+        "Bilimsel yöntem", "Eleştirel düşünme", "Bilim iletişimi", "Uzay araştırmaları", "Yenilenebilir enerji", "Biyoçeşitlilik", "İklim değişikliği", "Okyanus kirliliği", "Su tasarrufu", "Döngüsel ekonomi",
+        "Sürdürülebilir moda", "Gıda israfı", "Sürdürülebilir şehirler", "Toplu taşıma", "Kent bostanları", "Hayvan refahı", "Çevre eğitimi", "Enerji depolama", "Sürdürülebilir tarım", "Doğa koruma alanları",
+        "Edebiyat ve kimlik", "Sansür ve edebiyat", "Şiir ve hafıza", "Çeviri ve kültür", "Folklor ve kimlik", "Kültürel miras", "Müzelerde iade tartışmaları", "Kamusal sanat", "Fotoğraf ve anı", "Sinema ve toplum",
+        "Belgesel anlatıcılığı", "Müzik ve toplumsal değişim", "Popüler kültür", "Reklam ve tüketim kültürü", "Mimarlık ve toplum", "Dil edinimi", "İki dillilik", "Öğrenme stratejileri", "Yaşam boyu öğrenme", "Okuma alışkanlıkları",
+        "Kütüphanelere erişim", "Eleştirel medya tüketimi", "Mutluluk felsefesi", "Stoacılık", "Varoluşçuluk", "Teknoloji etiği", "Bilim felsefesi", "Laiklik ve toplum", "Dini çoğulculuk", "Küreselleşme",
+        "Sömürgecilik tarihi", "Sömürgesizleşme", "Yerel ve kadim bilgi", "Sosyal adalet", "Cezaevi reformu", "Barış inşası", "Çatışma çözümü", "Halk sağlığı", "Ruh sağlığı okuryazarlığı", "Uyku ve öğrenme",
+        "Beslenme okuryazarlığı", "Spor ve kapsayıcılık", "Evrensel tasarım", "Yaşlanma ve toplum", "Bakım emeği", "Aile çeşitliliği", "Finansal okuryazarlık", "Kişisel finans", "Evrensel temel gelir", "Girişimcilik ve toplum"
+      ];
+      var dailyAdvice = [
+        "Aileni çiz; her birinin yanına onu sana hatırlatan küçük bir ayrıntı ekle.",
+        "Bugün bir işi acele etmeden, yalnızca ona odaklanarak yap.",
+        "Sevdiğin bir şarkıyı dinle ve sende uyandırdığı duyguyu bir cümleyle yaz.",
+        "Uzun zamandır konuşmadığın birine içten bir selam gönder.",
+        "Kendine, bugün iyi yaptığın küçücük bir şeyi hatırlat.",
+        "Pencereden gördüğün bir şeyi birkaç dakika boyunca dikkatle izle.",
+        "Ertelediğin bir işi sadece beş dakika deneyerek başlat.",
+        "Birine teşekkür etmek için bugün küçük bir fırsat bul.",
+        "Aklındaki bir soruyu yaz ve cevabını merakla araştır.",
+        "Bugün çevrende güzel bulduğun üç ayrıntıyı fark et.",
+        "Bir sayfa oku; aklında kalan tek cümleyi not et.",
+        "Kendine biraz boşluk bırak: her dakikanın dolu olması gerekmez.",
+        "Bir anını çiz, tarif et ya da birkaç kelimeyle sakla.",
+        "Bugün öğrendiğin yeni bir şeyi güvendiğin biriyle paylaş."
+      ];
+      if (!profile || typeof profile !== "object" || Array.isArray(profile)) profile = { name: "", intro: "", birthDate: "", gender: "" };
+      if (!Array.isArray(boardItems)) boardItems = [];
+      if (!Array.isArray(personalLists)) personalLists = [];
+      if (!Array.isArray(letters)) letters = [];
+      if (!monthlyReviews || typeof monthlyReviews !== "object" || Array.isArray(monthlyReviews)) monthlyReviews = {};
+      if (!journalLock || typeof journalLock.hash !== "string" || typeof journalLock.salt !== "string") journalLock = null;
+      if (["sunny", "rainy", "snowy", "overcast", "cloudy", "stormy", "foggy", "windy"].indexOf(weather) < 0) weather = "";
+      if (theme !== "dark") theme = "light";
+      if (!Array.isArray(todayPlans)) todayPlans = [];
+      if (!Array.isArray(studySessions)) studySessions = [];
+      if (!Array.isArray(dictionaryEntries)) dictionaryEntries = [];
+      if (!Array.isArray(legacyFlashcards)) legacyFlashcards = [];
+      var savedLearningLanguage = languagePrefs && typeof languagePrefs.language === "string" ? languagePrefs.language : "";
+      var savedNativeLanguage = languagePrefs && typeof languagePrefs.nativeLanguage === "string" ? languagePrefs.nativeLanguage : "";
+      if (!dictionaryEntries.length && legacyFlashcards.length) {
+        dictionaryEntries = legacyFlashcards.filter(function (card) { return card && typeof card.word === "string" && typeof card.meaning === "string"; }).map(function (card) {
+          return { id: createId(), learned: card.word, native: card.meaning, example: "", language: savedLearningLanguage, nativeLanguage: savedNativeLanguage };
+        });
+        if (dictionaryEntries.length) saveStored("reverie-dictionary", dictionaryEntries);
+      }
+      dictionaryEntries = dictionaryEntries.filter(function (entry) {
+        return entry && typeof entry.learned === "string" && typeof entry.native === "string";
+      }).map(function (entry) {
+        return {
+          id: typeof entry.id === "string" ? entry.id : createId(),
+          learned: entry.learned,
+          native: entry.native,
+          example: typeof entry.example === "string" ? entry.example : "",
+          language: typeof entry.language === "string" ? entry.language : savedLearningLanguage,
+          nativeLanguage: typeof entry.nativeLanguage === "string" ? entry.nativeLanguage : savedNativeLanguage
+        };
+      });
+      if (typeof selectedResearchTopic !== "string" || researchTopics.indexOf(selectedResearchTopic) < 0) selectedResearchTopic = "";
+      if (!Array.isArray(habits)) habits = [];
+      if (!Array.isArray(bingoGoals)) bingoGoals = [];
+      if (!languagePrefs || typeof languagePrefs !== "object" || Array.isArray(languagePrefs)) languagePrefs = { language: "", nativeLanguage: "", level: "" };
+      else if (typeof languagePrefs.nativeLanguage !== "string") languagePrefs.nativeLanguage = "";
+      if (!savingsGoal || typeof savingsGoal.name !== "string" || !Number.isFinite(Number(savingsGoal.target)) || Number(savingsGoal.target) <= 0) savingsGoal = null;
+      else if (!Number.isFinite(Number(savingsGoal.saved)) || Number(savingsGoal.saved) < 0) savingsGoal.saved = 0;
+      if (["🐱", "🐶", "🐰", "🦊", "🐻", "🐼", "🐢", "🐸"].indexOf(petChoice) < 0) petChoice = "";
+      function loadStored(key, fallback) {
+        try {
+          var saved = localStorage.getItem(key);
+          return saved ? JSON.parse(saved) : fallback;
+        } catch (error) {
+          console.error("Kayıtlı veri okunamadı: " + key, error);
+          return fallback;
+        }
+      }
+      function saveStored(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+          return true;
+        } catch (error) {
+          console.error("Değişiklik kaydedilemedi: " + key, error);
+          toast("Değişiklik bu tarayıcıda kaydedilemedi.");
+          return false;
+        }
+      }
+      function toast(message) {
+        var el = document.getElementById("toast");
+        el.textContent = message; el.classList.add("show");
+        clearTimeout(el._hide); el._hide = setTimeout(function () { el.classList.remove("show"); }, 2400);
+      }
+      function navigate(name) {
+        if (pages.indexOf(name) < 0) return;
+        if (name === "journal" && journalLocked) { openJournalUnlock(); return; }
+        if (currentPage === "journal" && name !== "journal" && journalLock) journalLocked = true;
+        currentPage = name;
+        document.querySelectorAll(".page").forEach(function (page) { page.classList.toggle("active", page.id === "page-" + name); });
+        document.querySelectorAll("[data-page]").forEach(function (item) { item.classList.toggle("active", item.dataset.page === name); });
+        document.getElementById("crumb").textContent = labels[name] + (name === "home" ? "  /  Bugün" : "");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      document.querySelectorAll("[data-page]").forEach(function (item) { item.addEventListener("click", function () { navigate(item.dataset.page); }); });
+      document.querySelectorAll("[data-go]").forEach(function (item) { item.addEventListener("click", function () { navigate(item.dataset.go); }); });
+      function openModal(title, body, action) {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalBody").innerHTML = body;
+        document.querySelector("#modalBackdrop .modal").classList.remove("dictionary-book-modal");
+        document.getElementById("cancelModal").style.display = "";
+        document.getElementById("saveModal").textContent = "Kaydet";
+        modalAction = action; document.getElementById("modalBackdrop").classList.add("open");
+        var first = document.querySelector("#modalBody input, #modalBody textarea");
+        if (first) setTimeout(function () { first.focus(); }, 40);
+      }
+      function openPlaceholderModal(title, body) {
+        openModal(title, body, null);
+        document.getElementById("cancelModal").style.display = "none";
+        document.getElementById("saveModal").textContent = "Kapat";
+      }
+      function closeModal() {
+        document.getElementById("modalBackdrop").classList.remove("open");
+        document.getElementById("cancelModal").style.display = "";
+        document.getElementById("saveModal").textContent = "Kaydet";
+        modalAction = null;
+      }
+      function dateInputValue(date) {
+        return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+      }
+      function isBirthdayToday(birthDate, today) {
+        if (typeof birthDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) return false;
+        var parts = birthDate.split("-").map(Number), birthday = new Date(parts[0], parts[1] - 1, parts[2]);
+        return birthday.getFullYear() === parts[0] && birthday.getMonth() === parts[1] - 1 && birthday.getDate() === parts[2]
+          && today.getMonth() === parts[1] - 1 && today.getDate() === parts[2];
+      }
+      function applyProfile() {
+        var name = typeof profile.name === "string" ? profile.name.trim() : "";
+        var intro = typeof profile.intro === "string" ? profile.intro.trim() : "";
+        document.getElementById("profileName").value = name;
+        document.getElementById("profileIntro").value = intro;
+        var birthDateInput = document.getElementById("profileBirthDate"), today = new Date();
+        birthDateInput.max = dateInputValue(today);
+        birthDateInput.value = typeof profile.birthDate === "string" ? profile.birthDate : "";
+        var standardGenders = ["", "Kadın", "Erkek", "Non-binary"], isCustomGender = !!profile.gender && standardGenders.indexOf(profile.gender) < 0;
+        document.getElementById("profileGender").value = isCustomGender ? "custom" : profile.gender || "";
+        document.getElementById("profileGenderCustom").value = isCustomGender ? profile.gender : "";
+        document.getElementById("profileGenderCustom").style.display = isCustomGender ? "block" : "none";
+        document.querySelectorAll(".user-name").forEach(function (element) { element.textContent = name || "Profilini düzenle"; });
+        document.querySelectorAll(".user-initial").forEach(function (element) { element.textContent = name ? name.charAt(0).toLocaleUpperCase("tr-TR") : "R"; });
+        var birthday = isBirthdayToday(profile.birthDate, today);
+        document.getElementById("welcomeGreeting").textContent = birthday ? (name ? "İyi ki doğdun, " + name + "!" : "İyi ki doğdun!") : (name ? "Hoş geldin, " + name + "." : "Hoş geldin.");
+        document.getElementById("birthdayNote").hidden = !birthday;
+        document.getElementById("profileSummary").textContent = intro ? intro.slice(0, 32) : "Kişisel alanın ✿";
+      }
+      function applyTheme() {
+        document.body.dataset.theme = theme;
+        document.getElementById("lightThemeBtn").classList.toggle("active", theme === "light");
+        document.getElementById("darkThemeBtn").classList.toggle("active", theme === "dark");
+      }
+      function applyWeather() {
+        var choices = {
+          sunny: ["☀", "Güneşli"], rainy: ["☂", "Yağmurlu"], snowy: ["❄", "Karlı"],
+          overcast: ["☁", "Kapalı"], cloudy: ["☁", "Bulutlu"], stormy: ["ϟ", "Fırtınalı"],
+          foggy: ["≋", "Sisli"], windy: ["〰", "Rüzgârlı"]
+        };
+        var choice = choices[weather];
+        document.getElementById("weatherBtn").textContent = choice ? choice[0] + "  " + choice[1] : "☼  Hava durumunu seç";
+      }
+      function currentMonthKey() {
+        var date = new Date();
+        return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0");
+      }
+      function renderDailyAdvice() {
+        var today = new Date(), dayNumber = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000);
+        var index = ((dayNumber % dailyAdvice.length) + dailyAdvice.length) % dailyAdvice.length;
+        document.getElementById("dailyAdvice").textContent = "“" + dailyAdvice[index] + "”";
+        document.getElementById("dailyAdviceDate").textContent = "Günün küçük hatırlatması · " + new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long" }).format(today);
+      }
+      function scheduleDailyAdviceRefresh() {
+        var now = new Date(), nextDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        window.setTimeout(function () {
+          renderDailyAdvice();
+          scheduleDailyAdviceRefresh();
+        }, Math.max(1000, nextDay.getTime() - now.getTime() + 50));
+      }
+      function renderMonthlyReview() {
+        var month = document.getElementById("reviewMonth").value;
+        var review = monthlyReviews[month] || {};
+        [["reviewSong", "song"], ["reviewWord", "word"], ["reviewBook", "book"], ["reviewFilm", "film"], ["reviewQuote", "quote"], ["reviewDate", "date"], ["reviewLetter", "letter"]].forEach(function (field) {
+          document.getElementById(field[0]).value = review[field[1]] || "";
+        });
+      }
+      function digestPin(pin, salt) {
+        return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + ":" + pin)).then(function (digest) {
+          return Array.prototype.map.call(new Uint8Array(digest), function (byte) { return byte.toString(16).padStart(2, "0"); }).join("");
+        });
+      }
+      function createPinSalt() {
+        var bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        return Array.prototype.map.call(bytes, function (byte) { return byte.toString(16).padStart(2, "0"); }).join("");
+      }
+      function updateJournalLockControls() {
+        document.getElementById("journalLockBtn").textContent = journalLock ? "Günlüğü şimdi kilitle" : "Günlüğü kilitle";
+        document.getElementById("removeJournalLock").style.display = journalLock ? "inline-block" : "none";
+      }
+      function openJournalUnlock() {
+        openModal("Günlüğünün kilidini aç", '<label class="card-kicker" for="journalUnlockPin">Günlük parolan</label><input class="field" id="journalUnlockPin" type="password" autocomplete="current-password" placeholder="Parolanı yaz"><p class="permission-note">Bu kilit yalnızca arayüzü kapatır; günlük verilerin bu tarayıcıda şifrelenmeden saklanır.</p>', function () {
+          var pin = document.getElementById("journalUnlockPin").value;
+          digestPin(pin, journalLock.salt).then(function (hash) {
+            if (hash !== journalLock.hash) { toast("Parola doğru değil."); return; }
+            journalLocked = false; closeModal(); navigate("journal"); toast("Günlüğün açıldı.");
+          }).catch(function (error) {
+            console.error("Günlük kilidi doğrulanamadı.", error);
+            toast("Parola doğrulanamadı. Tekrar dene.");
+          });
+        });
+        document.getElementById("saveModal").textContent = "Kilidi aç";
+      }
+      function optimizeLetterPhoto(file) {
+        return new Promise(function (resolve, reject) {
+          if (!file.type || file.type.indexOf("image/") !== 0) { reject(new Error("Yalnızca görsel dosyaları eklenebilir.")); return; }
+          if (file.size > 10 * 1024 * 1024) { reject(new Error("Her fotoğraf 10 MB'tan küçük olmalı.")); return; }
+          var reader = new FileReader();
+          reader.onerror = function () { reject(new Error("Fotoğraf okunamadı.")); };
+          reader.onload = function () {
+            var image = new Image();
+            image.onerror = function () { reject(new Error("Fotoğraf görüntülenemedi.")); };
+            image.onload = function () {
+              var scale = Math.min(1, 1400 / Math.max(image.naturalWidth, image.naturalHeight));
+              var canvas = document.createElement("canvas");
+              canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+              canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+              canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+              resolve({ name: file.name, data: canvas.toDataURL("image/jpeg", .78) });
+            };
+            image.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      function renderLetterPreview() {
+        var preview = document.getElementById("letterPreview");
+        preview.textContent = "";
+        if (!letters.length) {
+          var empty = document.createElement("p"); empty.textContent = "Henüz mektup yok. İlk mektubunu yazdığında burada görünecek."; preview.appendChild(empty); return;
+        }
+        var latest = letters[letters.length - 1], recipient = document.createElement("strong"), body = document.createElement("p"), photos = document.createElement("div"), meta = document.createElement("div");
+        recipient.textContent = "Sevgili " + latest.recipient;
+        body.textContent = latest.body.length > 150 ? latest.body.slice(0, 150) + "…" : latest.body;
+        photos.className = "letter-photos";
+        (latest.photos || []).forEach(function (photo) { var img = document.createElement("img"); img.src = photo.data; img.alt = "Mektuba eklenen fotoğraf"; photos.appendChild(img); });
+        meta.className = "letter-meta"; meta.textContent = "Mühürlü mektup · yerel arşiv";
+        preview.append(recipient, body, photos, meta);
+      }
+      document.getElementById("saveProfile").addEventListener("click", function () {
+        var birthDate = document.getElementById("profileBirthDate").value;
+        if (birthDate && birthDate > dateInputValue(new Date())) { toast("Doğum tarihi gelecekte olamaz."); return; }
+        var genderSelection = document.getElementById("profileGender").value;
+        var gender = genderSelection === "custom" ? document.getElementById("profileGenderCustom").value.trim() : genderSelection;
+        if (genderSelection === "custom" && !gender) { toast("Kendi cinsiyet tanımını yazabilir veya başka bir seçenek belirleyebilirsin."); return; }
+        var updatedProfile = {
+          name: document.getElementById("profileName").value.trim(),
+          intro: document.getElementById("profileIntro").value.trim(),
+          birthDate: birthDate,
+          gender: gender
+        };
+        if (!saveStored("reverie-profile", updatedProfile)) return;
+        profile = updatedProfile;
+        applyProfile();
+        toast("Profilin kaydedildi.");
+      });
+      document.getElementById("profileGender").addEventListener("change", function () {
+        var custom = document.getElementById("profileGenderCustom");
+        custom.style.display = this.value === "custom" ? "block" : "none";
+        if (this.value === "custom") custom.focus();
+      });
+      document.getElementById("weatherBtn").addEventListener("click", function () {
+        openModal("Evim için hava durumu", '<label class="card-kicker" for="weatherSelect">Günün havasını seç</label><select class="field" id="weatherSelect"><option value="">Seçim yap</option><option value="sunny">☀ Güneşli</option><option value="rainy">☂ Yağmurlu</option><option value="snowy">❄ Karlı</option><option value="overcast">☁ Kapalı</option><option value="cloudy">☁ Bulutlu</option><option value="stormy">ϟ Fırtınalı</option><option value="foggy">≋ Sisli</option><option value="windy">〰 Rüzgârlı</option></select>', function () {
+          var selected = document.getElementById("weatherSelect").value;
+          if (!selected) { toast("Bir hava durumu seç."); return; }
+          if (!saveStored("reverie-weather", selected)) return;
+          weather = selected; applyWeather(); closeModal(); toast("Hava durumu alanına eklendi.");
+        });
+        document.getElementById("weatherSelect").value = weather;
+        document.getElementById("saveModal").textContent = "Hava durumunu kaydet";
+      });
+      document.getElementById("lightThemeBtn").addEventListener("click", function () {
+        if (!saveStored("reverie-theme", "light")) return;
+        theme = "light"; applyTheme();
+      });
+      document.getElementById("darkThemeBtn").addEventListener("click", function () {
+        if (!saveStored("reverie-theme", "dark")) return;
+        theme = "dark"; applyTheme();
+      });
+      document.getElementById("journalLockBtn").addEventListener("click", function () {
+        if (journalLock) {
+          journalLocked = true; navigate("home"); toast("Günlüğün kilitlendi."); return;
+        }
+        openModal("Günlüğüne parola koy", '<label class="card-kicker" for="journalPin">Yeni parola · en az 6 karakter</label><input class="field" id="journalPin" type="password" autocomplete="new-password" minlength="6" placeholder="Parola oluştur"><label class="card-kicker" for="journalPinConfirm" style="display:block;margin:13px 0 7px">Parolayı tekrar yaz</label><input class="field" id="journalPinConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="Parolanı doğrula"><p class="permission-note">Bu, yalnızca REVERIE arayüz kilididir; günlük verilerin şifrelenmez ve tarayıcı verilerine erişimi engellemez.</p>', function () {
+          var pin = document.getElementById("journalPin").value, confirmation = document.getElementById("journalPinConfirm").value;
+          if (pin.length < 6) { toast("Parolan en az 6 karakter olmalı."); return; }
+          if (pin !== confirmation) { toast("Parolalar eşleşmiyor."); return; }
+          var salt = createPinSalt();
+          digestPin(pin, salt).then(function (hash) {
+            var updated = { salt: salt, hash: hash };
+            if (!saveStored("reverie-journal-lock", updated)) return;
+            journalLock = updated; journalLocked = true; updateJournalLockControls(); closeModal(); navigate("home"); toast("Günlük ekranı kilitlendi.");
+          }).catch(function (error) {
+            console.error("Günlük kilidi oluşturulamadı.", error);
+            toast("Bu tarayıcıda parola kilidi oluşturulamadı.");
+          });
+        });
+        document.getElementById("saveModal").textContent = "Kilidi oluştur";
+      });
+      document.getElementById("removeJournalLock").addEventListener("click", function () {
+        if (!saveStored("reverie-journal-lock", null)) return;
+        journalLock = null; journalLocked = false; updateJournalLockControls(); toast("Günlük kilidi kaldırıldı.");
+      });
+      document.getElementById("reviewMonth").value = currentMonthKey();
+      renderMonthlyReview();
+      document.getElementById("reviewMonth").addEventListener("change", renderMonthlyReview);
+      document.getElementById("saveMonthlyReview").addEventListener("click", function () {
+        var month = document.getElementById("reviewMonth").value, date = document.getElementById("reviewDate").value;
+        if (!month) { toast("Değerlendirmek için bir ay seç."); return; }
+        if (date && date.slice(0, 7) !== month) { toast("Favori anının tarihi seçtiğin ay içinde olmalı."); return; }
+        var updated = Object.assign({}, monthlyReviews);
+        updated[month] = {
+          song: document.getElementById("reviewSong").value.trim(),
+          word: document.getElementById("reviewWord").value.trim(),
+          book: document.getElementById("reviewBook").value.trim(),
+          film: document.getElementById("reviewFilm").value.trim(),
+          quote: document.getElementById("reviewQuote").value.trim(),
+          date: date,
+          letter: document.getElementById("reviewLetter").value.trim()
+        };
+        if (!saveStored("reverie-monthly-reviews", updated)) return;
+        monthlyReviews = updated; toast("Aylık değerlendirmen kaydedildi.");
+      });
+      document.getElementById("closeModal").addEventListener("click", closeModal);
+      document.getElementById("cancelModal").addEventListener("click", closeModal);
+      document.getElementById("modalBackdrop").addEventListener("click", function (event) { if (event.target === this) closeModal(); });
+      document.getElementById("saveModal").addEventListener("click", function () { if (modalAction) modalAction(); else closeModal(); });
+      function createId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+      function renderTodayPlan() {
+        var empty = document.getElementById("todayPlanEmpty"), list = document.getElementById("todayPlanList");
+        list.textContent = "";
+        empty.style.display = todayPlans.length ? "none" : "block";
+        todayPlans.forEach(function (item) {
+          var row = document.createElement("div"), check = document.createElement("input"), time = document.createElement("time"), task = document.createElement("span"), remove = document.createElement("button");
+          row.className = "today-plan-item" + (item.done ? " done" : "");
+          check.type = "checkbox"; check.checked = !!item.done; check.setAttribute("aria-label", "Tamamlandı olarak işaretle");
+          check.addEventListener("change", function () {
+            var updated = todayPlans.map(function (entry) { return entry.id === item.id ? { id: entry.id, time: entry.time, text: entry.text, done: check.checked } : entry; });
+            if (!saveStored("reverie-today-plan", updated)) { check.checked = !check.checked; return; }
+            todayPlans = updated; renderTodayPlan();
+          });
+          time.textContent = item.time || "";
+          task.className = "plan-task"; task.textContent = item.text;
+          remove.type = "button"; remove.setAttribute("aria-label", "Plandan sil"); remove.textContent = "×";
+          remove.addEventListener("click", function () {
+            var updated = todayPlans.filter(function (entry) { return entry.id !== item.id; });
+            if (!saveStored("reverie-today-plan", updated)) return;
+            todayPlans = updated; renderTodayPlan();
+          });
+          row.append(check, time, task, remove); list.appendChild(row);
+        });
+      }
+      function renderStudySessions() {
+        document.querySelectorAll("#studyWeek .week-day").forEach(function (day) {
+          var container = day.querySelector(".day-events"); container.textContent = "";
+          studySessions.filter(function (session) { return session.day === day.dataset.day; }).forEach(function (session) {
+            var event = document.createElement("div"), text = document.createElement("span"), remove = document.createElement("button");
+            event.className = "study-event"; text.textContent = session.text;
+            remove.type = "button"; remove.textContent = "×"; remove.setAttribute("aria-label", "Çalışma planından sil");
+            remove.addEventListener("click", function () {
+              var updated = studySessions.filter(function (item) { return item.id !== session.id; });
+              if (!saveStored("reverie-study-plan", updated)) return;
+              studySessions = updated; renderStudySessions();
+            });
+            event.append(text, remove); container.appendChild(event);
+          });
+        });
+      }
+      function applyLanguagePrefs() {
+        document.getElementById("languageSelect").value = languagePrefs.language || "";
+        document.getElementById("nativeLanguageSelect").value = languagePrefs.nativeLanguage || "";
+        document.getElementById("levelSelect").value = languagePrefs.level || "";
+        document.getElementById("languageStatus").textContent = languagePrefs.language && languagePrefs.level
+          ? languagePrefs.language + " · " + languagePrefs.level + " seviyesinde öğreniyorsun."
+          : "Dilini ve seviyeni seçtiğinde burada görünecek.";
+      }
+      function renderDictionaryCard() {
+        var summary = document.getElementById("dictionarySummary");
+        summary.textContent = dictionaryEntries.length ? dictionaryEntries.length + " kelime sözlüğünde" : "Kelimelerin burada birikecek";
+      }
+      function renderDictionaryEntries() {
+        var container = document.getElementById("dictionaryEntries");
+        if (!container) return;
+        container.textContent = "";
+        var pair = document.getElementById("dictionaryLanguagePair");
+        pair.textContent = "Her kelime kendi dil çiftiyle saklanır.";
+        if (!dictionaryEntries.length) {
+          var empty = document.createElement("p"); empty.className = "dictionary-empty"; empty.textContent = "Henüz kelime eklemedin. Öğrendiğin kelimeyi, ana dilindeki karşılığını ve istersen bir örnek cümleyi ekle."; container.appendChild(empty); return;
+        }
+        dictionaryEntries.forEach(function (entry) {
+          var row = document.createElement("article"), word = document.createElement("strong"), translation = document.createElement("span"), remove = document.createElement("button");
+          row.className = "dictionary-entry";
+          var languagePair = document.createElement("small");
+          languagePair.className = "language-pair";
+          languagePair.textContent = (entry.language || "Öğrendiğin dil") + " → " + (entry.nativeLanguage || "Ana dilin");
+          word.textContent = entry.learned; translation.className = "translation"; translation.textContent = entry.native;
+          remove.className = "dictionary-entry-remove"; remove.type = "button"; remove.textContent = "×"; remove.dataset.dictionaryId = entry.id; remove.setAttribute("aria-label", "Sözlükten sil: " + entry.learned);
+          row.append(languagePair, word, translation);
+          if (entry.example) { var example = document.createElement("p"); example.className = "example"; example.textContent = entry.example; row.appendChild(example); }
+          row.appendChild(remove); container.appendChild(row);
+        });
+      }
+      function openDictionaryBook() {
+        openModal("Sözlüğüm", '<div class="dictionary-book"><section class="dictionary-page"><div class="card-kicker">Kişisel kelime arşivin</div><h3 style="margin-top:8px">Kelimelerim</h3><p class="subheading" id="dictionaryLanguagePair"></p><div id="dictionaryEntries"></div></section><section class="dictionary-page"><div class="card-kicker">Yeni bir kayıt</div><h3 style="margin-top:8px">Sözlüğüne ekle</h3><div class="dictionary-form"><label class="form-label" for="dictionaryLearned">Öğrendiğin dilde kelime</label><input class="field" id="dictionaryLearned" maxlength="100" placeholder="Örn. sonder"><label class="form-label" for="dictionaryNative">Ana dilindeki karşılığı</label><input class="field" id="dictionaryNative" maxlength="160" placeholder="Karşılığını yaz"><label class="form-label" for="dictionaryExample">Örnek cümle · isteğe bağlı</label><textarea class="field" id="dictionaryExample" maxlength="300" placeholder="Kelimeyi bir cümlede kullan"></textarea></div></section></div>', function () {
+          var learned = document.getElementById("dictionaryLearned").value.trim();
+          var native = document.getElementById("dictionaryNative").value.trim();
+          var example = document.getElementById("dictionaryExample").value.trim();
+          if (!learned || !native) { toast("Kelimeyi ve ana dilindeki karşılığını yaz."); return; }
+          if (dictionaryEntries.some(function (entry) { return entry.learned.toLocaleLowerCase("tr-TR") === learned.toLocaleLowerCase("tr-TR"); })) { toast("Bu kelime sözlüğünde zaten var."); return; }
+          var updated = dictionaryEntries.concat({
+            id: createId(),
+            learned: learned,
+            native: native,
+            example: example,
+            language: languagePrefs.language || "",
+            nativeLanguage: languagePrefs.nativeLanguage || ""
+          });
+          if (!saveStored("reverie-dictionary", updated)) return;
+          dictionaryEntries = updated; currentFlashcard = dictionaryEntries.length - 1; flashcardRevealed = false;
+          renderDictionaryEntries(); renderDictionaryCard(); renderFlashcard();
+          document.getElementById("dictionaryLearned").value = "";
+          document.getElementById("dictionaryNative").value = "";
+          document.getElementById("dictionaryExample").value = "";
+          document.getElementById("dictionaryLearned").focus();
+          toast("Kelime sözlüğüne ve kartlarına eklendi.");
+        });
+        document.querySelector("#modalBackdrop .modal").classList.add("dictionary-book-modal");
+        document.getElementById("saveModal").textContent = "Kelimeyi sözlüğe ekle";
+        renderDictionaryEntries();
+        document.getElementById("dictionaryEntries").addEventListener("click", function (event) {
+          var remove = event.target.closest("[data-dictionary-id]");
+          if (!remove) return;
+          var updated = dictionaryEntries.filter(function (entry) { return entry.id !== remove.dataset.dictionaryId; });
+          if (!saveStored("reverie-dictionary", updated)) return;
+          dictionaryEntries = updated; currentFlashcard = dictionaryEntries.length ? currentFlashcard % dictionaryEntries.length : 0;
+          renderDictionaryEntries(); renderDictionaryCard(); renderFlashcard(); toast("Kelime sözlükten kaldırıldı.");
+        });
+      }
+      function renderFlashcard() {
+        var face = document.getElementById("flashFace"), next = document.getElementById("nextCard");
+        if (!dictionaryEntries.length) {
+          face.textContent = "Sözlüğüne kelime eklediğinde kartların burada görünür.";
+          face.setAttribute("aria-label", "Kelime kartı yok; sözlüğe kelime ekle");
+          face.setAttribute("aria-pressed", "false");
+          next.style.display = "none"; return;
+        }
+        currentFlashcard = currentFlashcard % dictionaryEntries.length;
+        var entry = dictionaryEntries[currentFlashcard];
+        face.textContent = flashcardRevealed ? entry.native : entry.learned;
+        var hint = document.createElement("small");
+        hint.textContent = flashcardRevealed ? (entry.example ? "Örnek: " + entry.example : "Kelimeyi görmek için dokun") : "Karşılığını görmek için dokun";
+        face.appendChild(hint); face.setAttribute("aria-label", flashcardRevealed ? entry.native + ". Kartı çevirmek için etkinleştir" : entry.learned + ". Karşılığı görmek için etkinleştir");
+        face.setAttribute("aria-pressed", flashcardRevealed ? "true" : "false");
+        next.style.display = dictionaryEntries.length > 1 ? "inline" : "none";
+      }
+      function renderResearchTopic() {
+        document.getElementById("topicResult").textContent = selectedResearchTopic || "Bir araştırma konusu seç";
+      }
+      function chooseResearchTopic(animate) {
+        var wheel = document.getElementById("topicWheel"), spinButton = document.getElementById("spinTopicBtn"), pickButton = document.getElementById("pickTopicBtn");
+        if (spinButton.disabled || pickButton.disabled) return;
+        var choices = researchTopics.filter(function (topic) { return topic !== selectedResearchTopic; });
+        var selected = choices[Math.floor(Math.random() * choices.length)];
+        function reveal() {
+          selectedResearchTopic = selected;
+          saveStored("reverie-research-topic", selected);
+          renderResearchTopic();
+          spinButton.disabled = false; pickButton.disabled = false;
+        }
+        if (!animate) { reveal(); return; }
+        spinButton.disabled = true; pickButton.disabled = true;
+        wheel.classList.remove("spinning");
+        void wheel.offsetWidth;
+        wheel.classList.add("spinning");
+        window.setTimeout(reveal, 1150);
+      }
+      function applyPetChoice() {
+        document.getElementById("pet").textContent = petChoice || "🐾";
+        document.getElementById("petName").textContent = petChoice ? "Seçtiğin arkadaş" : "Bir arkadaş seç";
+        document.querySelectorAll("#petChoices [data-pet]").forEach(function (button) { button.classList.toggle("active", button.dataset.pet === petChoice); });
+      }
+      function renderHabits() {
+        var container = document.getElementById("habitList");
+        container.textContent = "";
+        if (!habits.length) {
+          var empty = document.createElement("p"); empty.className = "list-empty"; empty.textContent = "Henüz alışkanlık eklemedin."; container.appendChild(empty); return;
+        }
+        var days = ["P", "S", "Ç", "P", "C", "C", "P"], dayNames = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
+        habits.forEach(function (habit) {
+          if (!Array.isArray(habit.days)) habit.days = [false, false, false, false, false, false, false];
+          var item = document.createElement("div"), head = document.createElement("div"), title = document.createElement("span"), remove = document.createElement("button"), track = document.createElement("div");
+          item.className = "habit-item"; head.className = "habit-item-head"; title.textContent = habit.title; remove.type = "button"; remove.textContent = "×"; remove.setAttribute("aria-label", "Alışkanlığı sil");
+          remove.addEventListener("click", function () {
+            var updated = habits.filter(function (entry) { return entry.id !== habit.id; });
+            if (!saveStored("reverie-habits", updated)) return;
+            habits = updated; renderHabits();
+          });
+          head.append(title, remove); track.className = "habit-days";
+          days.forEach(function (letter, index) {
+            var day = document.createElement("button"); day.type = "button"; day.textContent = letter; day.classList.toggle("checked", !!habit.days[index]);
+            day.setAttribute("aria-label", dayNames[index] + " için alışkanlığı işaretle");
+            day.addEventListener("click", function () {
+              var updated = habits.map(function (entry) {
+                if (entry.id !== habit.id) return entry;
+                var nextDays = entry.days.slice(); nextDays[index] = !nextDays[index];
+                return { id: entry.id, title: entry.title, days: nextDays };
+              });
+              if (!saveStored("reverie-habits", updated)) return;
+              habits = updated; renderHabits();
+            });
+            track.appendChild(day);
+          });
+          item.append(head, track); container.appendChild(item);
+        });
+      }
+      function openBingoGoal(index) {
+        openModal("Tombalaya hedef ekle", '<label class="card-kicker" for="bingoText">Kendi hedefin</label><input class="field" id="bingoText" maxlength="60" placeholder="Hedefini yaz">', function () {
+          var text = document.getElementById("bingoText").value.trim();
+          if (!text) { toast("Önce bir hedef yaz."); return; }
+          var updated = bingoGoals.slice(); updated[index] = { text: text, done: false };
+          if (!saveStored("reverie-bingo", updated)) return;
+          bingoGoals = updated; renderBingo(); closeModal(); toast("Hedef tombalana eklendi.");
+        });
+      }
+      function renderBingo() {
+        var grid = document.getElementById("bingo"); grid.textContent = "";
+        for (var index = 0; index < 9; index++) {
+          var goal = bingoGoals[index] || null, cell = document.createElement("div"), button = document.createElement("button");
+          cell.className = "goal-cell"; button.type = "button"; button.textContent = goal ? goal.text : "＋";
+          button.setAttribute("aria-label", goal ? goal.text + (goal.done ? ", tamamlandı" : ", tamamlanmadı") : "Hedef ekle");
+          if (goal && goal.done) button.classList.add("done");
+          button.addEventListener("click", function (slot, hasGoal) {
+            return function () {
+              if (!hasGoal) { openBingoGoal(slot); return; }
+              var updated = bingoGoals.slice(); updated[slot] = { text: updated[slot].text, done: !updated[slot].done };
+              if (!saveStored("reverie-bingo", updated)) return;
+              bingoGoals = updated; renderBingo();
+            };
+          }(index, !!goal));
+          cell.appendChild(button);
+          if (goal) {
+            var remove = document.createElement("button"); remove.className = "goal-remove"; remove.type = "button"; remove.textContent = "×"; remove.setAttribute("aria-label", "Hedefi sil");
+            remove.addEventListener("click", function (slot) {
+              return function (event) {
+                event.stopPropagation(); var updated = bingoGoals.slice(); updated[slot] = null;
+                if (!saveStored("reverie-bingo", updated)) return;
+                bingoGoals = updated; renderBingo();
+              };
+            }(index));
+            cell.appendChild(remove);
+          }
+          grid.appendChild(cell);
+        }
+      }
+      function renderSavingsGoal() {
+        var active = !!savingsGoal;
+        document.getElementById("savingsEmpty").style.display = active ? "none" : "block";
+        document.getElementById("savingsProgress").style.display = active ? "flex" : "none";
+        document.getElementById("createSavingsBtn").style.display = active ? "none" : "block";
+        if (!active) return;
+        document.getElementById("savingsTitle").textContent = savingsGoal.name;
+        document.getElementById("savingsAmounts").textContent = "₺" + savingsGoal.saved + " / ₺" + savingsGoal.target;
+        document.getElementById("jarFill").style.height = Math.min(100, savingsGoal.saved / savingsGoal.target * 100) + "%";
+      }
+      function renderBoard() {
+        var board = document.getElementById("moodboard"), empty = document.getElementById("boardEmpty");
+        board.querySelectorAll(".board-card").forEach(function (card) { card.remove(); });
+        boardItems = boardItems.filter(function (item) { return item && typeof item.id === "string" && typeof item.text === "string"; });
+        empty.style.display = boardItems.length ? "none" : "grid";
+        board.classList.toggle("has-cards", boardItems.length > 0);
+        boardItems.forEach(function (item) {
+          var kinds = { note: ["Not", "note-card"], goal: ["Hedef", "goal-card"], quote: ["Alıntı", "quote-card"], reminder: ["Hatırlatma", "reminder-card"] };
+          var kind = kinds[item.kind] || kinds.note;
+          var card = document.createElement("article");
+          card.className = "card board-card span-3 row-2 " + kind[1];
+          card.draggable = true;
+          card.dataset.cardId = item.id;
+          var remove = document.createElement("button");
+          remove.className = "delete-card";
+          remove.type = "button";
+          remove.setAttribute("aria-label", "Kartı sil");
+          remove.textContent = "×";
+          remove.addEventListener("click", function (event) {
+            event.stopPropagation();
+            var remaining = boardItems.filter(function (saved) { return saved.id !== item.id; });
+            if (!saveStored("reverie-board", remaining)) return;
+            boardItems = remaining;
+            renderBoard();
+            toast("Kart panodan kaldırıldı.");
+          });
+          var kicker = document.createElement("div");
+          kicker.className = "card-kicker";
+          kicker.textContent = kind[0];
+          var title = document.createElement("h3");
+          title.textContent = item.title;
+          title.style.margin = "15px 0 7px";
+          var text = document.createElement("p");
+          text.textContent = item.text;
+          card.append(remove, kicker, title, text);
+          board.appendChild(card);
+          attachDrag(card);
+        });
+      }
+      function openBoardModal() {
+        openModal("Panoya kart ekle", '<label class="card-kicker" for="boardKind">Kart türü</label><select class="field" id="boardKind"><option value="note">Not</option><option value="goal">Hedef</option><option value="quote">Alıntı</option><option value="reminder">Hatırlatma</option></select><label class="card-kicker" for="boardTitle" style="display:block;margin:13px 0 7px">Başlık</label><input class="field" id="boardTitle" maxlength="60" placeholder="Kartına bir başlık ver"><label class="card-kicker" for="boardText" style="display:block;margin:13px 0 7px">İçerik</label><textarea class="field" id="boardText" maxlength="300" placeholder="Panonda saklamak istediğin şey…"></textarea>', function () {
+          var title = document.getElementById("boardTitle").value.trim();
+          var text = document.getElementById("boardText").value.trim();
+          if (!title || !text) { toast("Kart başlığını ve içeriğini yaz."); return; }
+          var updatedBoard = boardItems.concat({ id: createId(), kind: document.getElementById("boardKind").value, title: title, text: text });
+          if (!saveStored("reverie-board", updatedBoard)) return;
+          boardItems = updatedBoard;
+          renderBoard();
+          closeModal();
+          toast("Kartın panoya eklendi.");
+        });
+      }
+      function renderPersonalLists() {
+        var grid = document.getElementById("listGrid"), empty = document.getElementById("listsEmpty");
+        grid.textContent = "";
+        personalLists = personalLists.filter(function (list) {
+          return list && typeof list.id === "string" && typeof list.name === "string";
+        });
+        empty.style.display = personalLists.length ? "none" : "grid";
+        personalLists.forEach(function (list) {
+          if (!Array.isArray(list.items)) list.items = [];
+          list.items = list.items.map(function (entry) {
+            if (typeof entry === "string") return { text: entry, done: false };
+            if (!entry || typeof entry.text !== "string") return null;
+            return { text: entry.text, done: !!entry.done };
+          }).filter(Boolean);
+          var card = document.createElement("article");
+          card.className = "personal-list";
+          var head = document.createElement("div");
+          head.className = "personal-list-head";
+          var title = document.createElement("h3");
+          title.textContent = list.name;
+          var removeList = document.createElement("button");
+          removeList.className = "list-delete";
+          removeList.type = "button";
+          removeList.dataset.deleteList = list.id;
+          removeList.setAttribute("aria-label", list.name + " listesini sil");
+          removeList.textContent = "×";
+          head.append(title, removeList);
+          var items = document.createElement("ul");
+          items.className = "list-items";
+          list.items.forEach(function (value, index) {
+            var row = document.createElement("li"), check = document.createElement("input"), text = document.createElement("span"), removeItem = document.createElement("button");
+            row.classList.toggle("done", value.done);
+            check.type = "checkbox"; check.className = "list-item-check"; check.checked = value.done;
+            check.setAttribute("aria-label", value.text + " tamamlandı olarak işaretle");
+            check.dataset.listId = list.id; check.dataset.toggleItem = String(index);
+            text.className = "list-item-text"; text.textContent = value.text;
+            removeItem.className = "item-delete";
+            removeItem.type = "button";
+            removeItem.dataset.listId = list.id;
+            removeItem.dataset.deleteItem = String(index);
+            removeItem.setAttribute("aria-label", "Maddeden sil: " + value.text);
+            removeItem.textContent = "×";
+            row.append(check, text, removeItem);
+            items.appendChild(row);
+          });
+          if (!list.items.length) {
+            var emptyNote = document.createElement("li");
+            emptyNote.className = "list-empty";
+            emptyNote.textContent = "Listen henüz boş.";
+            items.appendChild(emptyNote);
+          }
+          var form = document.createElement("form");
+          form.className = "list-entry-form";
+          form.dataset.listId = list.id;
+          var input = document.createElement("input");
+          input.maxLength = 100;
+          input.placeholder = "Listeye bir madde ekle";
+          input.setAttribute("aria-label", list.name + " listesine madde ekle");
+          var add = document.createElement("button");
+          add.type = "submit";
+          add.setAttribute("aria-label", "Madde ekle");
+          add.textContent = "+";
+          form.append(input, add);
+          card.append(head, items, form);
+          grid.appendChild(card);
+        });
+      }
+      document.getElementById("addWidgetBtn").addEventListener("click", openBoardModal);
+      document.getElementById("emptyAddBtn").addEventListener("click", openBoardModal);
+      document.getElementById("addListBtn").addEventListener("click", function () {
+        openModal("Kendi listeni oluştur", '<label class="card-kicker" for="listName">Liste adı</label><input class="field" id="listName" maxlength="40" placeholder="Örn. Okunacak kitaplar">', function () {
+          var name = document.getElementById("listName").value.trim();
+          if (!name) { toast("Önce listeye bir ad ver."); return; }
+          var updatedLists = personalLists.concat({ id: createId(), name: name, items: [] });
+          if (!saveStored("reverie-lists", updatedLists)) return;
+          personalLists = updatedLists;
+          renderPersonalLists();
+          closeModal();
+          toast("Listen oluşturuldu.");
+        });
+      });
+      document.getElementById("listGrid").addEventListener("submit", function (event) {
+        var form = event.target.closest(".list-entry-form");
+        if (!form) return;
+        event.preventDefault();
+        var list = personalLists.find(function (item) { return item.id === form.dataset.listId; });
+        var input = form.querySelector("input"), value = input.value.trim();
+        if (!list || !value) { if (!value) toast("Önce listeye bir madde yaz."); return; }
+        var updatedLists = personalLists.map(function (item) {
+          return item.id === list.id ? { id: item.id, name: item.name, items: item.items.concat({ text: value, done: false }) } : item;
+        });
+        if (!saveStored("reverie-lists", updatedLists)) return;
+        personalLists = updatedLists;
+        renderPersonalLists();
+        toast("Madde listene eklendi.");
+      });
+      document.getElementById("listGrid").addEventListener("click", function (event) {
+        var removeList = event.target.closest("[data-delete-list]");
+        if (removeList) {
+          var remainingLists = personalLists.filter(function (list) { return list.id !== removeList.dataset.deleteList; });
+          if (!saveStored("reverie-lists", remainingLists)) return;
+          personalLists = remainingLists;
+          renderPersonalLists();
+          toast("Liste silindi.");
+          return;
+        }
+        var removeItem = event.target.closest("[data-delete-item]");
+        if (removeItem) {
+          var updatedLists = personalLists.map(function (list) {
+            if (list.id !== removeItem.dataset.listId) return list;
+            return { id: list.id, name: list.name, items: list.items.filter(function (item, index) { return index !== Number(removeItem.dataset.deleteItem); }) };
+          });
+          if (!saveStored("reverie-lists", updatedLists)) return;
+          personalLists = updatedLists;
+          renderPersonalLists();
+          toast("Madde listeden silindi.");
+        }
+      });
+      document.getElementById("listGrid").addEventListener("change", function (event) {
+        var check = event.target.closest("[data-toggle-item]");
+        if (!check) return;
+        var updatedLists = personalLists.map(function (list) {
+          if (list.id !== check.dataset.listId) return list;
+          return { id: list.id, name: list.name, items: list.items.map(function (item, index) {
+            return index === Number(check.dataset.toggleItem) ? { text: item.text, done: check.checked } : item;
+          }) };
+        });
+        if (!saveStored("reverie-lists", updatedLists)) { check.checked = !check.checked; return; }
+        personalLists = updatedLists;
+        renderPersonalLists();
+      });
+      document.getElementById("rearrangeBtn").addEventListener("click", function () { toast("Kartları basılı tutup sürükleyerek düzenleyebilirsin."); });
+      function attachDrag(card) {
+        card.addEventListener("dragstart", function (e) { card.classList.add("dragging"); e.dataTransfer.setData("text/plain", "reverie-card"); });
+        card.addEventListener("dragend", function () { card.classList.remove("dragging"); document.querySelectorAll(".drag-over").forEach(function (el) { el.classList.remove("drag-over"); }); });
+        card.addEventListener("dragover", function (e) { e.preventDefault(); if (!card.classList.contains("dragging")) card.classList.add("drag-over"); });
+        card.addEventListener("dragleave", function () { card.classList.remove("drag-over"); });
+        card.addEventListener("drop", function (e) { e.preventDefault(); var moving = document.querySelector(".board-card.dragging"); card.classList.remove("drag-over"); if (moving && moving !== card) { var rect = card.getBoundingClientRect(); card.parentNode.insertBefore(moving, e.clientY > rect.top + rect.height / 2 ? card.nextSibling : card); var reordered = Array.prototype.map.call(document.querySelectorAll("#moodboard .board-card"), function (node) { return boardItems.find(function (item) { return item.id === node.dataset.cardId; }); }).filter(Boolean); if (saveStored("reverie-board", reordered)) boardItems = reordered; else renderBoard(); } });
+      }
+      document.querySelectorAll(".board-card").forEach(attachDrag);
+      document.getElementById("addTodayPlanBtn").addEventListener("click", function () {
+        openModal("Bugünümün planına ekle", '<label class="card-kicker" for="todayPlanTime">Saat (isteğe bağlı)</label><input class="field" type="time" id="todayPlanTime"><label class="card-kicker" for="todayPlanText" style="display:block;margin:13px 0 7px">Planın</label><input class="field" id="todayPlanText" maxlength="100" placeholder="Kendi planını yaz">', function () {
+          var text = document.getElementById("todayPlanText").value.trim();
+          if (!text) { toast("Planına bir başlık yaz."); return; }
+          var updated = todayPlans.concat({ id: createId(), time: document.getElementById("todayPlanTime").value, text: text, done: false });
+          if (!saveStored("reverie-today-plan", updated)) return;
+          todayPlans = updated; renderTodayPlan(); closeModal(); toast("Planına eklendi.");
+        });
+      });
+      document.getElementById("saveLanguage").addEventListener("click", function () {
+        var language = document.getElementById("languageSelect").value;
+        var nativeLanguage = document.getElementById("nativeLanguageSelect").value;
+        var level = document.getElementById("levelSelect").value;
+        if (!language || !level) { toast("Dilini ve seviyeni seç."); return; }
+        var updated = { language: language, nativeLanguage: nativeLanguage, level: level };
+        if (!saveStored("reverie-language", updated)) return;
+        languagePrefs = updated; applyLanguagePrefs(); renderDictionaryEntries(); toast("Öğrenme tercihin kaydedildi.");
+      });
+      document.getElementById("openDictionaryBook").addEventListener("click", openDictionaryBook);
+      document.getElementById("openCardsDictionary").addEventListener("click", openDictionaryBook);
+      document.getElementById("spinTopicBtn").addEventListener("click", function () { chooseResearchTopic(true); });
+      document.getElementById("pickTopicBtn").addEventListener("click", function () { chooseResearchTopic(false); });
+      document.getElementById("savePomodoroDuration").addEventListener("click", function () {
+        var minutes = Number(document.getElementById("pomodoroMinutes").value);
+        if (!Number.isInteger(minutes) || minutes < 1 || minutes > 180) { toast("Odak süresini 1 ile 180 dakika arasında seç."); return; }
+        if (!saveStored("reverie-pomodoro-minutes", minutes)) return;
+        clearInterval(timer); timerRunning = false; timerPhase = "focus";
+        pomodoroMinutes = minutes; seconds = pomodoroMinutes * 60;
+        document.getElementById("timerToggle").textContent = "Odaklanmaya başla";
+        updateTimer(); toast("Pomodoro süren " + minutes + " dakika olarak ayarlandı.");
+      });
+      document.getElementById("planAdd").addEventListener("click", function () {
+        openModal("Haftalık planına ekle", '<label class="card-kicker" for="studyDay">Gün</label><select class="field" id="studyDay"><option value="">Gün seç</option><option>Pazartesi</option><option>Salı</option><option>Çarşamba</option><option>Perşembe</option><option>Cuma</option><option>Cumartesi</option><option>Pazar</option></select><label class="card-kicker" for="studyText" style="display:block;margin:13px 0 7px">Çalışma planı</label><input class="field" id="studyText" maxlength="60" placeholder="Kendi çalışma planını yaz">', function () {
+          var day = document.getElementById("studyDay").value, text = document.getElementById("studyText").value.trim();
+          if (!day || !text) { toast("Bir gün ve çalışma planı seç."); return; }
+          var updated = studySessions.concat({ id: createId(), day: day, text: text });
+          if (!saveStored("reverie-study-plan", updated)) return;
+          studySessions = updated; renderStudySessions(); closeModal(); toast("Çalışma planına eklendi.");
+        });
+      });
+      document.getElementById("flashFace").addEventListener("click", function () {
+        if (!dictionaryEntries.length) { openDictionaryBook(); return; }
+        flashcardRevealed = !flashcardRevealed; renderFlashcard();
+      });
+      document.getElementById("flashFace").addEventListener("keydown", function (event) {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        if (!dictionaryEntries.length) { openDictionaryBook(); return; }
+        flashcardRevealed = !flashcardRevealed; renderFlashcard();
+      });
+      document.getElementById("nextCard").addEventListener("click", function () {
+        if (dictionaryEntries.length < 2) return;
+        currentFlashcard = (currentFlashcard + 1) % dictionaryEntries.length; flashcardRevealed = false; renderFlashcard();
+      });
+      document.getElementById("petChoices").addEventListener("click", function (event) {
+        var choice = event.target.closest("[data-pet]");
+        if (!choice) return;
+        if (!saveStored("reverie-pet", choice.dataset.pet)) return;
+        petChoice = choice.dataset.pet; applyPetChoice(); toast("Öğrenme arkadaşını seçtin.");
+      });
+      function openPetChat() {
+        if (!petChoice) { toast("Önce bir evcil hayvan seç."); return; }
+        openPlaceholderModal("Evcil hayvanınla sohbet", '<div class="permission-note">Sohbet alanı hazır. API bağlantısı eklendiğinde mesajlaşma burada açılacak; bu sürümde herhangi bir API çağrısı yapılmıyor.</div>');
+      }
+      document.getElementById("pet").addEventListener("click", openPetChat);
+      document.getElementById("assistantCard").addEventListener("click", function (event) {
+        if (!event.target.closest("button")) openPlaceholderModal("Öğrenme asistanı", '<div class="permission-note">Sohbet arayüzü burada açılacak. API entegrasyonu sonraki aşamada eklenecek; bu sürüm herhangi bir API isteği göndermez.</div>');
+      });
+      document.getElementById("assistantCard").addEventListener("keydown", function (event) {
+        if ((event.key === "Enter" || event.key === " ") && event.target === this) openPlaceholderModal("Öğrenme asistanı", '<div class="permission-note">Sohbet arayüzü burada açılacak. API entegrasyonu sonraki aşamada eklenecek; bu sürüm herhangi bir API isteği göndermez.</div>');
+      });
+      document.getElementById("openAssistantChat").addEventListener("click", function () {
+        openPlaceholderModal("Öğrenme asistanı", '<div class="permission-note">Sohbet arayüzü burada açılacak. API entegrasyonu sonraki aşamada eklenecek; bu sürüm herhangi bir API isteği göndermez.</div>');
+      });
+      document.getElementById("timerToggle").addEventListener("click", function () {
+        if (timerRunning) {
+          clearInterval(timer); timerRunning = false;
+          this.textContent = timerPhase === "focus" ? "Odaklanmaya devam et" : "Molaya devam et";
+          return;
+        }
+        if (seconds <= 0) seconds = timerPhase === "focus" ? pomodoroMinutes * 60 : 300;
+        timerRunning = true; this.textContent = timerPhase === "focus" ? "Odağı duraklat" : "Molayı duraklat";
+        timer = setInterval(function () {
+          seconds--;
+          if (seconds <= 0) {
+            clearInterval(timer); timerRunning = false;
+            if (timerPhase === "focus") {
+              timerPhase = "break"; seconds = 300;
+              document.getElementById("timerToggle").textContent = "Molaya başla";
+              toast("Odaklanma tamamlandı. Beş dakikalık mola zamanı.");
+            } else {
+              timerPhase = "focus"; seconds = pomodoroMinutes * 60;
+              document.getElementById("timerToggle").textContent = "Odaklanmaya başla";
+              toast("Mola bitti. Yeni bir odak süresine hazırsın.");
+            }
+          }
+          updateTimer();
+        }, 1000);
+      });
+      document.getElementById("timerReset").addEventListener("click", function () {
+        clearInterval(timer); timerRunning = false; timerPhase = "focus"; seconds = pomodoroMinutes * 60;
+        document.getElementById("timerToggle").textContent = "Odaklanmaya başla"; updateTimer();
+      });
+      function updateTimer() { document.getElementById("timerDisplay").textContent = String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0"); }
+      document.querySelectorAll("[data-mode]").forEach(function (button) { button.addEventListener("click", function () { document.querySelectorAll("[data-mode]").forEach(function (b) { b.classList.remove("active"); }); this.classList.add("active"); var undated = this.dataset.mode === "undated"; document.getElementById("plannerTitle").textContent = undated ? "Dilediğin zaman için bir sayfa" : new Intl.DateTimeFormat("tr-TR", { weekday: "long", day: "numeric", month: "long" }).format(new Date()); document.getElementById("paperDate").textContent = undated ? "Hazır olduğunda ✿" : "Bugün için küçük bir not ✿"; }); });
+      document.getElementById("prevPage").addEventListener("click", function () { pageNumber = Math.max(1, pageNumber - 1); document.getElementById("pageNum").textContent = String(pageNumber).padStart(2, "0"); });
+      document.getElementById("nextPage").addEventListener("click", function () { pageNumber++; document.getElementById("pageNum").textContent = String(pageNumber).padStart(2, "0"); document.getElementById("paperDate").textContent = "Sana özel yepyeni bir sayfa ✿"; });
+      document.getElementById("addHabitBtn").addEventListener("click", function () {
+        openModal("Alışkanlık ekle", '<label class="card-kicker" for="habitTitle">Takip etmek istediğin alışkanlık</label><input class="field" id="habitTitle" maxlength="50" placeholder="Alışkanlığını yaz">', function () {
+          var title = document.getElementById("habitTitle").value.trim();
+          if (!title) { toast("Önce bir alışkanlık yaz."); return; }
+          var updated = habits.concat({ id: createId(), title: title, days: [false, false, false, false, false, false, false] });
+          if (!saveStored("reverie-habits", updated)) return;
+          habits = updated; renderHabits(); closeModal(); toast("Alışkanlık takibine eklendi.");
+        });
+      });
+      document.getElementById("addBingoGoal").addEventListener("click", function () {
+        var index = -1;
+        for (var slot = 0; slot < 9; slot++) { if (!bingoGoals[slot]) { index = slot; break; } }
+        if (index < 0) { toast("Tombala kartın dolu. Yeni hedef eklemek için bir hücreyi sil."); return; }
+        openBingoGoal(index);
+      });
+      document.getElementById("createSavingsBtn").addEventListener("click", function () {
+        openModal("Birikim hedefi belirle", '<label class="card-kicker" for="savingsName">Hedefin</label><input class="field" id="savingsName" maxlength="50" placeholder="Hedefinin adını yaz"><label class="card-kicker" for="savingsTarget" style="display:block;margin:13px 0 7px">Hedef tutarı (₺)</label><input class="field" id="savingsTarget" type="number" min="1" step="1" placeholder="0">', function () {
+          var name = document.getElementById("savingsName").value.trim(), target = Number(document.getElementById("savingsTarget").value);
+          if (!name || !Number.isFinite(target) || target <= 0) { toast("Hedef adını ve geçerli bir tutar gir."); return; }
+          var updated = { name: name, target: target, saved: 0 };
+          if (!saveStored("reverie-savings", updated)) return;
+          savingsGoal = updated; renderSavingsGoal(); closeModal(); toast("Birikim hedefin oluşturuldu.");
+        });
+      });
+      document.getElementById("addSavings").addEventListener("click", function () {
+        openModal("Birikimine ekle", '<label class="card-kicker" for="savingsAmount">Eklenecek tutar (₺)</label><input class="field" id="savingsAmount" type="number" min="1" step="1" placeholder="0">', function () {
+          var amount = Number(document.getElementById("savingsAmount").value);
+          if (!Number.isFinite(amount) || amount <= 0) { toast("Geçerli bir tutar gir."); return; }
+          var updated = { name: savingsGoal.name, target: savingsGoal.target, saved: savingsGoal.saved + amount };
+          if (!saveStored("reverie-savings", updated)) return;
+          savingsGoal = updated; renderSavingsGoal(); closeModal(); toast("Birikim hedefine eklendi.");
+        });
+      });
+      document.getElementById("photoAttach").addEventListener("click", function () { openModal("Fotoğraf ekle", '<label class="card-kicker" for="photoUrl">Fotoğraf bağlantısını yapıştır</label><input class="field" id="photoUrl" placeholder="https://…"><p style="font-size:10px;color:var(--muted);margin:10px 0 0">Fotoğraf bu günlük sayfasında görüntülenir.</p>', function () { var url = document.getElementById("photoUrl").value.trim(); if (!url) { toast("Önce bir görsel bağlantısı ekle."); return; } var img = document.createElement("img"); img.src = url; img.alt = "Günlüğündeki fotoğraf"; img.onerror = function () { img.remove(); toast("Görsel yüklenemedi."); }; document.getElementById("journalAttachments").prepend(img); closeModal(); }); });
+      document.getElementById("writeLetter").addEventListener("click", function () {
+        openModal("Mektup yaz", '<article class="letter-sheet"><label class="card-kicker" for="letterTo">Kime</label><input class="field" id="letterTo" maxlength="80" placeholder="Sevdiğin biri"><label class="card-kicker" for="letterBody" style="display:block;margin:14px 0 7px">Söylemek istediklerin</label><textarea class="field" id="letterBody" maxlength="3000" placeholder="Sevgili…"></textarea><label class="card-kicker" for="letterPhotos" style="display:block;margin:12px 0 7px">Fotoğraf ekle</label><input class="field" id="letterPhotos" type="file" accept="image/*" multiple><small id="letterPhotoStatus" style="display:block;margin-top:6px;color:var(--muted)">En fazla 5 fotoğraf ekleyebilirsin.</small><div class="letter-envelope"><span class="letter-seal">R</span></div></article><p class="permission-note">Mühürleme mektubu bu tarayıcıdaki arşivine kaydeder; gerçek gönderim yapılmaz. Gerçek iletişim alıcının iznini ve sunucu bağlantısını gerektirir.</p>', function () {
+          var recipient = document.getElementById("letterTo").value.trim(), body = document.getElementById("letterBody").value.trim(), files = Array.prototype.slice.call(document.getElementById("letterPhotos").files);
+          if (!recipient || !body) { toast("Bir alıcı ve mektup metni ekle."); return; }
+          if (files.length > 5) { toast("Bir mektuba en fazla 5 fotoğraf ekleyebilirsin."); return; }
+          Promise.all(files.map(optimizeLetterPhoto)).then(function (photos) {
+            var updated = letters.concat({ id: createId(), recipient: recipient, body: body, photos: photos, sentAt: new Date().toISOString() });
+            if (!saveStored("reverie-letters", updated)) return;
+            letters = updated; renderLetterPreview(); closeModal(); toast("Mektup mühürlendi ve bu tarayıcıdaki arşivine kaydedildi.");
+          }).catch(function (error) {
+            console.error("Mektup fotoğrafı işlenemedi.", error);
+            toast(error.message || "Fotoğraf eklenemedi.");
+          });
+        });
+        document.getElementById("saveModal").textContent = "Mühürle ve gönder";
+        document.getElementById("letterPhotos").addEventListener("change", function () {
+          document.getElementById("letterPhotoStatus").textContent = this.files.length + " fotoğraf seçildi · en fazla 5";
+        });
+      });
+      document.getElementById("letterArchive").addEventListener("click", function () {
+        openPlaceholderModal("Mektup arşivin", '<div id="letterArchiveList" style="max-height:55vh;overflow:auto"></div>');
+        var archive = document.getElementById("letterArchiveList");
+        if (!letters.length) { archive.textContent = "Henüz arşivlenmiş mektubun yok."; return; }
+        letters.slice().reverse().forEach(function (letter) {
+          var sheet = document.createElement("article"), heading = document.createElement("strong"), body = document.createElement("p"), photos = document.createElement("div");
+          sheet.className = "letter-sheet";
+          heading.textContent = "Sevgili " + letter.recipient;
+          body.textContent = letter.body;
+          photos.className = "letter-photos";
+          (letter.photos || []).forEach(function (photo) { var img = document.createElement("img"); img.src = photo.data; img.alt = "Mektuba eklenen fotoğraf"; photos.appendChild(img); });
+          sheet.append(heading, body, photos); archive.appendChild(sheet);
+        });
+      });
+      document.getElementById("openShared").addEventListener("click", function () { openModal("Ortak günlüğümüz", '<p style="font-size:12px;line-height:1.6;color:var(--muted)">Ortak sayfaları yalnızca davet ettiğin kişiler görebilir. Bir düşünce ya da anıyı birlikte günlüğünüze ekle.</p><textarea class="field" id="sharedNote" placeholder="Küçük bir not bırak…"></textarea>', function () { var note = document.getElementById("sharedNote").value.trim(); if (!note) { toast("Önce bir not yaz."); return; } closeModal(); toast("Notun ortak günlüğe eklendi."); }); });
+      document.getElementById("searchBtn").addEventListener("click", function () { openModal("Evreninde bir şey bul", '<input class="field" id="searchField" placeholder="Sayfalarda, notlarda ve anılarda ara…">', function () { var val = document.getElementById("searchField").value.trim(); closeModal(); toast(val ? "“" + val + "” için henüz eşleşen bir not yok." : "Aramak için bir şey yaz."); }); });
+      document.getElementById("noticeBtn").addEventListener("click", function () { toast("Evreninde her şey sakin."); });
+      document.querySelectorAll(".settings-menu button").forEach(function (button) { button.addEventListener("click", function () { document.querySelectorAll(".settings-menu button").forEach(function (b) { b.classList.remove("active"); }); this.classList.add("active"); if (this.textContent !== "Profilin") toast(this.textContent + " tercihlerini düzenleyebilirsin."); }); });
+      renderBoard();
+      renderPersonalLists();
+      renderTodayPlan();
+      renderStudySessions();
+      applyLanguagePrefs();
+      renderDictionaryCard();
+      renderFlashcard();
+      renderResearchTopic();
+      applyPetChoice();
+      renderHabits();
+      renderBingo();
+      renderSavingsGoal();
+      applyProfile();
+      applyTheme();
+      applyWeather();
+      updateJournalLockControls();
+      renderLetterPreview();
+      var today = new Date();
+      document.getElementById("todayDate").textContent = new Intl.DateTimeFormat("tr-TR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(today);
+      document.getElementById("plannerTitle").textContent = new Intl.DateTimeFormat("tr-TR", { weekday: "long", day: "numeric", month: "long" }).format(today);
+      renderDailyAdvice();
+      scheduleDailyAdviceRefresh();
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) renderDailyAdvice(); });
+      document.getElementById("pomodoroMinutes").value = pomodoroMinutes;
+      updateTimer();
+    })();
+  </script>
+</body>
+</html>
